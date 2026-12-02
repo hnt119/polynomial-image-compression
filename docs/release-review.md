@@ -6,4 +6,8 @@
 
 [Manuscripts and proofs](../research/results.md) · [Prior implications and questions of attribution](related-work.md) · [Finite radical calculation](../examples/radical-fixed-table/README.md) · [November academic edition](../research/reports/2026-11-05-ma2288/MA2288-Polynomial-Image-Compression.pdf)
 
-The exact proof revision and local acceptance results are in the [verification record](../research/verification/2026-12-02.json). The [reproduction guide](reproduce-lean.md) describes the clean build, transitive axiom audit and per-module kernel replay. Both manuscripts disclose AI assistance with proof reconstruction, formalization and editing.
+## Proof provenance
+
+Public commit `40d8fb0dbe4b` records the accepted proof project under the public repository’s history. The reviewed commit `0b654668ebe2` and the tagged edition carry the same Lean sources, dependency pins and verification scripts. From a full checkout, run `git rev-parse 40d8fb0dbe4b:lean research-2026-12-02:lean`. Both tree IDs should read `3cf2c9054b0fdf4dc618ecd4c4abc6171ed38560`. [Public proof commit](https://github.com/hnt119/polynomial-image-compression/commit/40d8fb0dbe4bd7fab691ed8049827680148f5a92) · [Local verification record](../research/verification/2026-12-02.json)
+
+The reproduction guide describes the clean build, transitive axiom audit and per-module kernel replay. Both manuscripts disclose AI assistance with proof reconstruction, formalization and editing. [Reproduction guide](reproduce-lean.md)
