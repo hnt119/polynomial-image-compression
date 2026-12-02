@@ -144,3 +144,85 @@ from this task's changes. Never claim tests prove a research target.
 ## Dated publication pointer · 7 November 2026
 
 The September table and restricted C0 formulation above document the migration cutoff. For current scope use the [evidence index](research/EVIDENCE_INDEX.md) and [restart record](research/OPEN_LEMMAS.md#restart). November Theorem 1 covers every fixed integral quadruple in the displayed square-plus-linear family. All four named targets are open. For the frozen C0/T03 edition on a current checkout run `python3 scripts/check_c0_snapshot.py`. The [citation record](docs/release/2026-11-07/report-citations.md) identifies the academic PDF's permanent destinations.
+
+## Mathematical simplicity, rigor and exposition
+
+These principles apply to mathematical research, proof development, Lean formalization and manuscript writing for the UROP report, the research paper and the extended lemmas.
+
+### 1. Principle of the simplest proof and construction
+
+Always seek the simplest mathematically rigorous proof or construction that achieves the intended result.
+
+- Prefer elementary, direct arguments over complicated machinery whenever they achieve the same conclusion.
+- Do not introduce unnecessary intermediate steps, auxiliary objects, transformations, parameters, or abstractions.
+- Before developing a complicated argument, check whether an existing theorem, elementary identity, direct counting argument, or simpler construction already suffices.
+- Do not introduce stronger intermediate claims than are necessary to prove the intended theorem.
+- When several valid proofs exist, prefer the one that is easiest to understand, reproduce, and independently verify.
+- Use advanced mathematical machinery only when it serves an essential purpose.
+
+Simplicity must never come at the expense of rigor, generality, or the strength of the intended result. Do not omit necessary reasoning merely to shorten a proof.
+
+### 2. Standard mathematical terminology and notation
+
+Follow established mathematical conventions and terminology.
+
+- Do not invent new terminology, acronyms, named mechanisms, frameworks, or classifications for ordinary mathematical concepts.
+- Do not rename an established concept to make it appear original.
+- Introduce a new definition only when it is mathematically necessary or substantially simplifies repeated reasoning.
+- Use consistent notation throughout the report, paper, supplementary proofs, and Lean formalization.
+- Avoid excessive subscripts, superscripts, auxiliary constants, and symbols that increase the reader's cognitive burden.
+- Use terminology consistent with the relevant mathematical literature.
+
+Internal research identifiers may be retained for tracking purposes, but they should not unnecessarily enter the mathematical exposition.
+
+### 3. Human-readable mathematical proofs
+
+Write proofs for mathematicians, not for AI agents.
+
+Every proof should clearly communicate:
+
+- What is being proved.
+- The central mathematical idea.
+- Why the construction or argument works.
+- How the conclusion follows from the hypotheses.
+
+Present constructions explicitly before proving their properties whenever this improves comprehension. Include simple concrete examples when they illuminate a nontrivial idea.
+
+Explain important transitions rather than hiding them behind phrases such as “it follows immediately” or “by a standard argument” when substantial reasoning is actually required.
+
+Avoid excessive fragmentation into lemmas and propositions. Routine calculations may remain within the main proof. Extract a separate lemma when it has independent mathematical value, is genuinely reusable, or substantially improves readability.
+
+### 4. Simplification during Lean formalization
+
+Use Lean formalization as an opportunity to audit and simplify the underlying mathematics, not merely to translate existing complicated arguments into code.
+
+- Prefer existing Mathlib definitions and theorems over unnecessary custom implementations.
+- Avoid excessive abstraction and artificial generalization.
+- Distinguish technical steps required by Lean from essential mathematical reasoning.
+- Do not transfer Lean-specific implementation complexity into the human-readable manuscript.
+- If formalization reveals a simpler valid proof, independently verify it and update the mathematical manuscript accordingly.
+
+Never weaken the intended theorem, introduce hidden assumptions, or bypass proof obligations for the sake of compilation.
+
+### 5. Research discipline
+
+The objective is to establish meaningful mathematical results, not to maximize the number of lemmas, definitions, research checkpoints, or apparent discoveries.
+
+Do not invent intermediate conjectures simply to sustain a research direction. Do not introduce new mathematical objects without a clear explanation of what problem they solve.
+
+Prioritize completing, simplifying, and verifying existing results before expanding the research scope.
+
+### 6. Mandatory final review
+
+Before accepting any proof or construction, ask:
+
+1. Is the statement mathematically precise and correct?
+2. Is there a simpler argument using existing mathematical tools?
+3. Can any unnecessary definitions, parameters, or intermediate steps be removed?
+4. Is the notation standard and consistent?
+5. Can another mathematician understand and reproduce the argument without access to the historical AI conversations?
+6. Does the formal proof establish exactly the intended mathematical statement?
+
+Apply this review retrospectively to the existing UROP report, research paper, and extended lemmas during the current verification phase.
+
+**The guiding principle is to obtain the strongest meaningful mathematical result through the simplest rigorous argument, expressed in standard mathematical language and supported by reproducible formal verification.**

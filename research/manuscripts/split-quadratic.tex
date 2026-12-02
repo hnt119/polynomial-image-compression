@@ -1,0 +1,894 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[hidelinks]{hyperref}
+\geometry{a4paper,margin=25mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\OO}{\mathcal O}
+\hypersetup{pdftitle={Rigidity and effective stability for images of split binary quadratics},pdfauthor={Huang Yixuan},pdfsubject={Image inequalities and stability over finite valuation rings}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Rigidity and effective stability for images of split binary quadratics}
+\author{Huang Yixuan}
+\date{2 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Rigidity and effective stability for images\\[2pt] of split binary quadratics\par}
+\medskip
+{\normalsize Huang Yixuan\par}
+{\small Department of Mathematics, National University of Singapore\par}
+{\small 2 December 2026\par}
+\end{center}
+\begin{abstract}
+For split binary quadratics on finite products of discrete valuation ring quotients, we prove that if one input is uniform on an allowed ideal $I$, the $\ell^1$ distance of the other input law from that uniform law is at most twice the deficit in the weighted image inequality. The other law may have arbitrary coordinate dependence and may assign mass outside $I$. Two is the least coefficient valid uniformly over quotient depths, even at fixed admissible residue order and fixed factor count.
+
+In each factor the diagonal coefficients are units and the discriminant reduces to a nonzero square in a residue field of odd order at least $19$. We prove $|R|\,|F(B,C)|\ge |B||C|$. At positive mass the extremizers of its weighted form are constant multiples of the indicator of one common ideal, whose exponent in each coordinate is at most half the quotient depth. For two arbitrary probability laws we give an explicit depth-uniform stability bound, with coefficient $16q^2$ on a single factor of residue order $q$.
+\end{abstract}
+
+\section{From real images to a local inequality}\label{sec:introduction}
+For a fixed real polynomial $P(x,y)$, how small can the set of values $P(A,A)$ be when $A\subset\mathbb R$ has $n$ elements and all $n^2$ ordered pairs are used? The theorem of Elekes and R\'onyai gives superlinear growth, even on two separately chosen $n$-element sets, unless $P$ has the form $h(u(x)+v(y))$ or $h(u(x)v(y))$ for real univariate polynomials $h,u,v$ \cite{er}. For a quantitative version see Raz, Sharir and Solymosi \cite[Corollary~3]{rss}. Our motivating example is $Q(x,y)=x^2+xy+y^2$. Do there exist a fixed $c>0$ and arbitrarily large finite $A\subset\mathbb R$ for which
+\[
+ |Q(A,A)|\le |A|^{2-c}\,?
+\]
+One arithmetic approach seeks congruences that restrict the possible outputs. We ask how much such a restriction gains once the loss in \emph{both} input populations is counted.
+
+Let $R$ be a finite ring, $F:R^2\to R$ a map, and $B,C\subseteq R$ nonempty sets of input residues. The relevant ratio is
+\begin{equation}\label{eq:density}
+ \Lambda_R(B,C)=\frac{|R|\,|F(B,C)|}{|B||C|}
+ =\frac{|F(B,C)|/|R|}{(|B|/|R|)(|C|/|R|)} .
+\end{equation}
+This compares the occupied fraction of the output ring with the fraction of ordered input pairs retained. Below one, the output fraction is smaller. At one, the two fractions agree. A gain below one compounds under independent repetition. Indeed, let $F^{\times m}$ act coordinatewise on $R^m$. Every tuple in $F(B,C)^m$ has a preimage obtained by choosing its coordinate pairs independently. The reverse inclusion is immediate, giving
+\[
+ F^{\times m}(B^m,C^m)=F(B,C)^m,\qquad
+ \Lambda_{R^m}(B^m,C^m)=\Lambda_R(B,C)^m .
+\]
+
+To see how such a gain could yield a real exponent, suppose a construction gave $n_m=|A_m|=N^m$ and $|P(A_m,A_m)|/n_m^2\le(K\lambda)^m$. In this schematic calculation $N>1$, the residue factor $\lambda>0$, and the other counting losses $K>0$ per coordinate are fixed. If $K\lambda<1$, then
+\[
+ |P(A_m,A_m)|\le n_m^{2-c},\qquad c=-\frac{\log(K\lambda)}{\log N}>0 .
+\]
+
+Pohoata obtains the necessary real counting estimates for the fixed nonspecial polynomial $P(x,y)=(x-y)^2+x+y$. For an odd prime $p$, consider the auxiliary polynomial
+\[
+ P_p(x,y)=(x-y)^2+p(x+y)\equiv(x-y)^2\pmod p.
+\]
+The identity $P_p(px,py)=p^2P(x,y)$ gives $P(p^{-1}A,p^{-1}A)=p^{-2}P_p(A,A)$. Modulo $p$, $P_p$ takes exactly the square values on $\mathbb F_p^2$, since every difference occurs. Both input densities are one and the ratio is $(p+1)/(2p)<1$. The reduced form $(x-y)^2$ has discriminant zero. Pohoata's global power saving for $P$ also requires a count of number-field inputs and a bound on the number of outputs in the permitted classes \cite[Theorem~1.1, Proposition~2.1 and (8)]{pohoata}.
+
+Return to $Q(x,y)=x^2+xy+y^2$ and take $R=\mathbb Z/361\mathbb Z$. Its discriminant reduces to $-3=4^2$ in $\mathbb F_{19}$. For $B=C=19R$ each quadratic term is divisible by $19^2$, so $Q(B,C)=\{0\}$. There are nineteen choices for each input. Even this singleton image gives
+\[
+ \Lambda_R(19R,19R)=\frac{361\cdot1}{19\cdot19}=1 .
+\]
+Suppose the two diagonal coefficients are units and the quadratic reduces to two distinct linear factors over a field of odd order at least $19$. Can a more complicated choice of input residues drive the ratio below one? We prove that its minimum is one at every quotient depth and on every finite product of the rings considered here. Equality holds precisely when both inputs are the same ideal from an explicit list. For each fixed list of residue orders, a ratio close to one forces both sets to be close to a common ideal of the same kind.
+
+Higher depths allow restrictions on additional congruence digits. In a product of rings the restriction in one coordinate may also depend on the others. To treat this dependence, we pass from sets to weights.
+
+\subsection{Why weights occur}\label{sec:slices}
+Already on two factors the cardinality of a slice can vary with its first coordinate. Write $R=X\times Z$ with component maps $f:X^2\to X$ and $g:Z^2\to Z$. For $B,C\subseteq R$ put $B_x=\{z:(x,z)\in B\}$ and define $C_y$ likewise. The slice of the output above $t\in X$ is exactly
+\[
+ \{v:(t,v)\in F(B,C)\}=\bigcup_{f(x,y)=t}g(B_x,C_y).
+\]
+Suppose the inner map satisfies $|Z|\,|g(U,V)|\ge |U||V|$ for all $U,V\subseteq Z$. Different blocks in the union can overlap. Keeping a largest lower bound for each union gives
+\[
+ |X||Z|\,|F(B,C)|
+ \ \ge\ |X|\sum_{t\in X}\max_{f(x,y)=t}|B_x|\,|C_y| .
+\]
+An empty maximum is zero. With weights $\alpha(x)=|B_x|$ and $\beta(y)=|C_y|$, it remains to bound the right-hand side below by $(\sum_x\alpha(x))(\sum_y\beta(y))=|B||C|$. This gives the weighted form of the local question.
+
+\clearpage
+\subsection{The sharp inequality and its extremizers}\label{sec:statements}
+For $1\le i\le r$, $r\ge1$, let $R_i=\OO_i/(\pi_i^{k_i})$, where $\OO_i$ is a discrete valuation ring with uniformizer $\pi_i$, $k_i\ge1$, and residue field $\F_{q_i}$ of odd order $q_i\ge19$. Assume
+\[
+ F_i(x,y)=a_ix^2+b_ixy+c_iy^2,\qquad a_i,c_i\in R_i^\times,\qquad
+ \overline{\Delta_i}\in(\F_{q_i}^\times)^2,\quad \Delta_i=b_i^2-4a_ic_i .
+\]
+The bar denotes reduction to the residue field. In particular the discriminant reduces to a nonzero square. The mixed coefficient $b_i$ is arbitrary. Let $F$ act on $R=\prod_i R_i$ coordinatewise. For nonnegative weights define
+\[
+ M_{\alpha,\beta}(t)=\max_{F(x,y)=t}\alpha(x)\beta(y),\qquad
+ \Phi_F(\alpha,\beta)=|R|\sum_{t\in R}M_{\alpha,\beta}(t),
+\]
+with empty maximum zero. Write $M(t)$ when the weights are understood. Call the ideals
+\[
+ \mathcal I_R=\left\{\prod_i\pi_i^{s_i}R_i:\ s_i\in\mathbb Z,\quad
+                      0\le2s_i\le k_i\ \text{for every }i\right\}
+\]
+the allowed ideals. For any nonempty $U\subseteq R$ put $\mu_U=\one_U/|U|$.
+
+\begin{theorem}[Sharp image inequality]\label{thm:rigid}
+For all $\alpha,\beta:R\to[0,\infty)$,
+\[
+ \Phi_F(\alpha,\beta)\ge(\textstyle\sum_x\alpha(x))(\textstyle\sum_y\beta(y)).
+\]
+At positive masses equality holds exactly when $\alpha=u\one_I$ and $\beta=v\one_I$ for $u,v>0$ and the same $I\in\mathcal I_R$. A zero mass gives equality for every opposite weight. The multiplier $|R|$ is optimal. For sets, $|R|\,|F(B,C)|\ge |B||C|$, with equality exactly when one set is empty or $B=C=I$ for some $I\in\mathcal I_R$.
+\end{theorem}
+
+For probability weights, write
+\[
+ E_R=\Phi_F(\alpha,\beta)-1,\qquad
+ d_R=\min_{I\in\mathcal I_R}\big(\|\alpha-\mu_I\|_1+\|\beta-\mu_I\|_1\big),
+ \qquad \|p\|_1=\sum_x |p(x)|.
+\]
+Both quantities depend on the input pair, and $E_R$ also depends on the forms. Coordinates within either input may be dependent. The weight on a pair $(x,y)$ is always $\alpha(x)\beta(y)$.
+\begin{theorem}[Effective stability]\label{thm:eff}
+Put $\mathbf q=(q_1,\ldots,q_r)$. For arbitrary probability weights, including weights with correlated coordinates,
+\[
+ d_R\le\min\{4,C_{\mathbf q}E_R\},\qquad
+ C_{\mathbf q}=6^{r-1}\prod_{i=1}^r(16q_i^2).
+\]
+The bound holds at every quotient depth, over every DVR with the stated residue order, and for every admissible coefficient triple and its lifts. For each fixed list $\mathbf q$, the linear order as $E_R\downarrow0$ is optimal. The best coefficient and its dependence on $r$ for arbitrary weights remain open.
+\end{theorem}
+
+When both laws factor over the coordinates, Corollary~\ref{cor:product} gives a constant $16\max_i q_i^2$. 
+When one input law is uniform on a specified allowed ideal $I$, Theorem~\ref{thm:one-uniform} gives
+\[
+ \|\alpha-\mu_I\|_1\le 2E_R(\alpha,\mu_I)\qquad(\alpha\text{ any probability law on }R).
+\]
+The other law may have dependence among all its coordinates and give mass outside $I$. Two is the best coefficient uniform over quotient depths, even at fixed admissible residue order and fixed factor count.
+
+\subsection{A residue count for real constructions}\label{sec:certificate}
+Consider finite nonempty real input sets $X,Y$ for a polynomial $P$, equipped by a construction with residue labels $\rho:X\to R$, $\sigma:Y\to R$. Write $B=\rho(X)$ and $C=\sigma(Y)$. Assume each occupied first-input class contains at least $L_X>0$ elements and each occupied second-input class at least $L_Y>0$. For each $t\in F(B,C)$ assume a single set $D_t$ of at most $U$ real values covers \emph{all} outputs $P(x,y)$ with $F(\rho(x),\sigma(y))=t$. For integer inputs and a reduced integer polynomial, $D_t$ can be the candidates in class $t$ inside a known output interval.
+
+The input counts give $|X|\ge L_X|B|$ and $|Y|\ge L_Y|C|$. Covering the whole image by $\bigcup_t D_t$ gives $|P(X,Y)|\le U|F(B,C)|$. Hence these data certify the normalized upper bound
+\begin{equation}\label{eq:certificate}
+ \frac{|P(X,Y)|}{|X||Y|}
+ \ \le\ \frac{U}{|R|L_XL_Y}\,\Lambda_R(B,C).
+\end{equation}
+For the same input set and labeling the denominator charges the population bound twice. For the forms in Theorem~\ref{thm:rigid} the full residue square maps onto $R$ (Section~\ref{sec:lifting}), so $\Lambda_R(R,R)=1$. Thus $U/(|R|L_XL_Y)$ is the full-residue benchmark at the same population and capacity constants. It is the value of the right-hand side of \eqref{eq:certificate} with full residue sets. Realizing those constants with full residues would require a separate construction.
+
+At fixed $L_X,L_Y,U$, Theorem~\ref{thm:rigid} minimizes the factor $\Lambda_R(B,C)$ in this upper bound. Even when $B=C$ is an allowed ideal and $\Lambda_R=1$, actual input populations can exceed their lower bounds and the covers $D_t$ can contain unused values. Thus equality in the residue problem can coexist with strict inequality in \eqref{eq:certificate}. A lower bound for the actual real image would require additional information.
+
+\paragraph{Structure of the proof.}
+The field estimate controls unions of nonzero fibers using separate row and column moments. Its strengthened form measures the cost of levels at which only the origin represents zero. Over a local ring, smooth blocks fill their output class and the singular block reduces the depth by two. If the deficit falls from $e$ to $e^\prime$, the distance cost is at most $8(e-e^\prime)$. These differences telescope over successive descents. On a product, a coupling with uniform output aligns the ideals chosen by different slices. Section~\ref{sec:consequences} treats product weights and sets. In Section~\ref{sec:one-uniform}, when one input is uniform on a known ideal, the local spectral estimate controls neighborhoods of large target sets. Counting nonsingular rows handles small sets. The resulting square-root bound passes to correlated products, and output valuations detect mass outside the ideal.
+
+\section{The field estimates}
+In this section $F=ax^2+bxy+cy^2$ over $K=\F_q$, and $\Delta=b^2-4ac$ is a nonzero square. The distinct roots $u,v$ of $aX^2+bX+c$ are nonzero. Thus $F=a(x-uy)(x-vy)$ and the two factors are independent linear coordinates. A nonzero fiber has $q-1$ points, the zero fiber has $2q-1$, and each row or column meets a given fiber in at most two points. A labeled Ferrers graph is a subset of $K^2$ whose row neighborhoods are nested. Ordering the rows by decreasing inclusion and the columns by their entry into the nested family makes each row and column an initial segment. Complements are also Ferrers after reversing orders.
+\begin{lemma}[Separate degree estimates]\label{lem:strip}
+For $T\subseteq K^\times$, $m=|T|$, set $H=F^{-1}(T)$, and let $d_x,e_y$ denote its row and column degrees. Both signed sums of deviations from $m$ equal $-m$, and each sum of squared deviations is at most $2m(q-m)$. For every labeled Ferrers graph $G$,
+\[
+ |G\triangle H|\ge m(q-m)-\tfrac12\Big(\sum_x|d_x-m|+\sum_y|e_y-m|\Big)
+ \ge m(q-m)-\sqrt{2qm(q-m)}.
+\]
+\end{lemma}
+\begin{proof}
+Both degree sums are $m(q-1)$. With $\chi$ the quadratic character extended by $\chi(0)=0$, the square $(2cy+bx)^2=4ct+\Delta x^2$ gives
+\[
+ d_x-m=\sum_{t\in T}\chi(4ct+\Delta x^2),\qquad
+ e_y-m=\sum_{t\in T}\chi(4at+\Delta y^2).
+\]
+For $s\ne t$, $\sum_z\chi(z+s)\chi(z+t)=-1$: discard $z=-t$ and use the bijection $(z+s)/(z+t)$ onto $K\setminus\{1\}$, whose character sum is $-1$. On the diagonal the sum is $q-1$. Expanding the square for the distinct shifts $4ct$ therefore gives
+$\sum_z(\sum_{t\in T}\chi(z+4ct))^2=m(q-m)$. Every value of $\Delta x^2$ occurs at most twice. This proves the row estimate, and the shifts $4at$ give the column estimate.
+
+In the two prefix orders of $G$ let $V$ consist of the first $m$ columns and $U$ the first $m$ rows (full strips). Their symmetric difference has size $2m(q-m)$. Prefixes give $|V\triangle G|=\sum_x|\deg_G(x)-m|$, which is at most $|G\triangle H|+\sum_x|d_x-m|$ since each edited cell costs one in its row. Similarly $|U\triangle G|\le |G\triangle H|+\sum_y|e_y-m|$. Apply the triangle inequality from $V$ to $U$ through $G$. Cauchy--Schwarz and the separate moments finish the proof.
+\end{proof}
+\begin{lemma}[Expansion and the origin]\label{lem:field}
+Every nonempty proper Ferrers graph $G$ satisfies $q|F(G)|>|G|$. If $G$ contains the origin as its only zero-output cell and has a nonzero output, then
+\[
+ q|F(G)\setminus\{0\}|-|G|\ge 8q/19>\sqrt q.
+\]
+\end{lemma}
+\begin{proof}
+Let $m=|F(G)|$. If zero is absent then $|G|\le m(q-1)$. With full image the result follows from properness. Otherwise the $n=q-m\ge1$ missing values are nonzero. Each row and column has at most $2m$ cells. The smallest active row supplies a column incident to all active rows, so $|G|\le4m^2$. This suffices for $m\le q/4$, with strictness because $q$ is odd.
+
+Suppose $m>q/4$ and $|G|\ge qm$. The Ferrers complement $C$ contains the union $H$ of the missing fibers and has $g=|C\setminus H|\le n$. For $n=1,2$, let $A,B$ be the numbers of active rows and columns of $C$. One column meets all $A$ rows and one row meets all $B$ columns. At most $2n$ cells of each belong to $H$, and the two lines intersect once. Thus $A+B\le4n+g+1\le5n+1$. But $n(q-1)\le AB\le(5n+1)^2/4$, contradicted by $18>9$ and $36>121/4$, respectively.
+
+For $n\ge3$, Lemma~\ref{lem:strip} gives $n(m-1)\le\sqrt{2qnm}$, or $(nm/q)(1-1/m)^2\le2$. If $n=3$, the left side is at least $(48/19)(15/16)^2>2$. If $n\ge4$, the concavity of $m(q-m)/q$ on $[q/4,q-4]$ gives $nm/q\ge\min(3q/16,4-16/q)\ge60/19$. Since $m\ge5$ the product is at least $192/95>2$.
+
+For the second assertion use $m=|F(G)\setminus\{0\}|\ge1$ and $H$ the union of these fibers. There is one extra cell of $G$ outside $H$. With $l=|H\setminus G|$ the gap is $\delta=m-1+l$. Maximal row and column degrees of $G$ are at most $2m+1$, and $|G\triangle H|=l+1$. Consequently, putting $v=m(q-m)$,
+\[
+ \delta\ge m-1,\qquad
+ \delta\ge qm-(2m+1)^2,\qquad
+ \delta\ge m-2+v-\sqrt{2qv}.
+\]
+For $m=1,2,3$, the middle bounds $q-9,2q-25,3q-49$ are all at least $q-11\ge8q/19$. For $4\le m\le q/2$, $v\ge4(q-4)\ge60q/19$ and $\sqrt{2q/v}\le\sqrt{19/30}<4/5$. Hence $\delta>v/5\ge12q/19$. For $m>q/2$ the first bound gives $(q-1)/2\ge9q/19$. Finally $8q/19>\sqrt q$ already at 19 and the ratio increases.
+\end{proof}
+
+\section{The strengthened residue inequality}
+Above a smooth zero every higher output digit can vary. Above the origin both input coordinates are divisible by the uniformizer, so the next output digit also vanishes. To pass from a field to its higher quotients we therefore have to distinguish these two contributions to the zero fiber.
+For field weights $A,B$ write $\kappa=A_0B_0$, $L_t=\max_{F(x,y)=t,(x,y)\ne(0,0)}A_xB_y$, and $\ell=L_0$. Set
+\[
+ S(A,B)=\max(\kappa,q\ell)+q\sum_{t\ne0}L_t .
+\]
+\begin{proposition}[Strengthened residue inequality]\label{prop:res}
+$S(A,B)\ge(\sum A)(\sum B)$. At positive masses, equality occurs exactly for two positive constants or two weights supported at the origin. The ordinary field inequality has only the positive constants as positive-mass extremizers.
+\end{proposition}
+\begin{proof}
+For $z>0$, $G_z=\{(x,y):A_x B_y\ge z\}$ is Ferrers. Integrating $|G_z|$ gives the product of masses; integrating $|F(G_z)|$ gives the sum of fiber maxima. Lemma~\ref{lem:field} gives the ordinary inequality, strict if any nonempty proper level persists on an interval. At positive mass the highest level is the rectangle of the maximizers of both weights. Unless both are constant, this rectangle is proper and persists on an interval of positive length. Equality thus forces both functions to be positive constants. Surjectivity gives the converse.
+
+When $\kappa\le\ell$ the strengthened numerator equals the ordinary one. Suppose $\kappa>\ell$. Let $H=\max_{t\ne0}L_t$, $h=\min(H,\kappa)$, $D=8q/19$. Integrate the punctured slack
+\[
+ J=\int_0^\infty \big(q|F(G_z\setminus\{(0,0)\})|-|G_z|\big)\,dz .
+\]
+Writing $u_+=\max(u,0)$, the strengthened slack is $J+(\kappa-q\ell)_+$. Outside $(\ell,\kappa]$ deletion preserves the image. On $(\ell,h]$ the distinguished bound gives at least $D$, and above $h$ within $(\ell,\kappa]$ the integrand is $-1$. If $0<\ell<\kappa$, a maximizing punctured zero pair $(x,y)$ has both entries nonzero because the diagonals are units. The crossed products $A_x B_0,A_0 B_y$ multiply to $\kappa\ell$ and give the nonzero outputs $ax^2,cy^2$. Only their nonvanishing is needed here. Thus $H\ge\max(A_xB_0,A_0B_y)\ge\sqrt{\kappa\ell}$. With $r_0=\sqrt{\ell/\kappa}$ we have $h\ge\kappa r_0>\ell$ and
+\[
+ J\ge D(h-\ell)-(\kappa-h)\ge\kappa(1-r_0)(D r_0-1).
+\]
+This is positive for $r_0\ge1/\sqrt q$. For $r_0<1/\sqrt q$, adding the correction yields at least
+$\kappa r_0[(D+1)-(D+q)r_0]>0$, since $D>\sqrt q$. For $\ell=0<\kappa$, the corrected slack is at least $(D+1)h$, positive unless $H=0$. In the latter case a positive off-center input paired with the opposite central input would give a positive nonzero-output product. Both weights are therefore central atoms. They attain strengthened equality; positive constants do as well since every field fiber has a punctured preimage. An identically zero input gives equality throughout.
+\end{proof}
+
+\section{The local ring and the product}\label{sec:lifting}
+Fix one factor. Put $R_j=\OO/(\pi^j)$ for $0\le j\le k$, taking $R_0$ to be a singleton. Use the reductions of one coefficient triple at all these depths. The cardinality of $R_j$ is $q^j$ since each successive digit has $q$ possibilities. Set $N=q^k$, $n=q^{k-1}$. Let $A_i,B_j$ be the masses on residue classes and let $S_t=\sum_{T\bmod\pi=t}M(T)$.
+
+\paragraph{Smooth blocks.}
+The gradient $(2ax+by,bx+2cy)$ has coefficient determinant $-\Delta$, a unit. Thus a noncentral residue pair $(i,j)$ has a unit derivative in at least one variable. Fix a lift of the other variable. Over the chosen residue class the map in the derivative variable is bijective onto the output class. Indeed, in lifting from $\pi^h$ to $\pi^{h+1}$, the next input digit changes the next output digit by multiplication by the nonzero reduced derivative, followed by a translation. This works in every DVR without a completeness assumption. With $n$ choices for the fixed input, there are exactly $n$ pairs in the block at each target lift. Summing $\alpha_x\beta_y\le M(F(x,y))$ on this block gives $A_iB_j\le n S_{F(i,j)}$. In particular $N S_t\ge q L_t$ for every $t$.
+
+\paragraph{The central block.}
+At the unique singular residue pair both inputs are divisible by $\pi$. Factoring out their common scale reduces the problem by two digits and recovers the contribution that the smooth-block estimate does not control.
+For $k\ge2$, write $x=\pi X$, $y=\pi Y$ with $X,Y\in R_{k-1}$. The identity $F(x,y)=\pi^2 F(X,Y)$ uses only $X,Y\bmod\pi^{k-2}$. On $R_{k-2}$ set
+\[
+ h_\xi=\max_{X\bmod\pi^{k-2}=\xi}\alpha_{\pi X},\qquad
+ j_\eta=\max_{Y\bmod\pi^{k-2}=\eta}\beta_{\pi Y}.
+\]
+Each maximum dominates the average of its $q$ entries. The largest central-block product at $\pi^2 u$ equals $M_{h,j}(u)$ since the two discarded digits vary independently. Multiplication by $\pi^2$ identifies $R_{k-2}$ bijectively with $\pi^2R_k$. Write $\Phi_{k-2}$ for the normalized multiplier $q^{k-2}$ times the sum of fiber maxima at that depth. Inductively,
+\[
+ NS_0\ge q^2\Phi_{k-2}(h,j)
+ \ge q^2(\textstyle\sum h)(\textstyle\sum j)\ge A_0B_0 .
+\]
+The identity on $R_0$ starts the even induction. The ordinary field inequality starts the odd induction. The central block and the smooth blocks can use the same outputs over zero, hence
+\[
+ \Phi_F(\alpha,\beta)\ge\max\{A_0B_0,qL_0\}+q\sum_{t\ne0}L_t
+ \ge (\textstyle\sum\alpha)(\textstyle\sum\beta).
+\]
+The same domination of the strengthened numerator at depth one follows from $q\max(\kappa,\ell)\ge\max(\kappa,q\ell)$.
+
+\paragraph{Equality at positive masses.}
+At depth one Proposition~\ref{prop:res} gives the ordinary classification. At greater depths equality forces equality in that proposition for the residue masses. First suppose $A_i=A>0$, $B_j=B>0$ everywhere. Every residue target has a noncentral representative. Thus $nS_t\ge AB$ at every $t$ and equality in the total gives equality at each $t$. On every smooth block the sum of nonnegative differences $M(F(x,y))-\alpha_x\beta_y$ now vanishes, so each difference vanishes. For any fixed $x$, choose $j$ with $b\bar x+2c j\ne0$; exactly one $j$ is forbidden. The row bijection and the pointwise equality give $\alpha_x B=S_{F(\bar x,j)}=AB/n$. Every $\alpha_x=A/n$. For fixed $y$ one can choose $i$ with $2a i+b\bar y\ne0$, giving $\beta_y=B/n$.
+
+In the other case both weights vanish off $\pi R_k$. The central block accounts for the whole functional. Equalities in its three estimates force both positive sums of digit maxima to attain their average lower bounds. Each individual digit class is constant, also when its maximum is zero. The lower-depth weights must attain equality. Induction gives two constant multiples of the indicator of one $\pi^s R_{k-2}$ with $2s\le k-2$, lifted to the common $\pi^{s+1}R_k$.
+
+Conversely, lift each of the two roots of $aX^2+bX+c$ from the field by the same successive-digit argument. They remain units with unit difference. For their lifts $u,v$, the linear system comparing coefficients of $a(X-u)(X-v)$ with the original polynomial at both roots is invertible (the difference in degree is at most one). Thus $F=a(x-uy)(x-vy)$ over the quotient and the two linear coordinates give a bijection on $R_k^2$ and on $(\pi^sR_k)^2$. It follows that $F(\pi^s R_k,\pi^s R_k)=\pi^{2s}R_k$ since every such value is a product times $a$ of two elements of $\pi^sR_k$. When $2s\le k$, $q^k q^{k-2s}=(q^{k-s})^2$, including $2s=k$ with singleton image. This proves sufficiency.
+
+\paragraph{Correlated products.}
+Suppose $f$ on $X^2$ and $g$ on $Z^2$ satisfy the sharp weighted inequality, and the positive-mass equality pairs in each consist exactly of two flat weights on a common support from its specified family. This applies to a local factor by the preceding proof. For arbitrary weights on $X\times Z$ write $a_x,b_y$ for their row masses, $m=|Z|$, $n=|X|$, and $C_{xy}(v)=\max_{g(z,w)=v}\alpha_{x,z}\beta_{y,w}$. With $H_t=m\sum_v\max_{f(x,y)=t}C_{xy}(v)$ we have
+\[
+ n\sum_t H_t\ \ge\ n\sum_t\max_{f(x,y)=t}m\sum_v C_{xy}(v)
+ \ \ge\ n\sum_t\max_{f(x,y)=t}a_x b_y
+ \ \ge\ (\textstyle\sum a)(\textstyle\sum b).
+\]
+At equality the outer weights have constant positive masses $a_*,b_*$ on some common support $I$ and vanish elsewhere. The termwise bounds imply $H_t=\max_{f(x,y)=t}a_x b_y$. Thus for \emph{every} $(x,y)\in I^2$, with $t=f(x,y)$,
+\[
+ a_* b_*\le m\sum_v C_{xy}(v)\le H_t=a_*b_*.
+\]
+Every active slice pair attains inner equality. Fixing one active row on either side forces all opposite supports, and then all supports on both sides, to equal the same $J$. Equal row masses force the amplitudes $a_*/|J|,b_*/|J|$. Conversely fiber maxima factor on product weights, so equality multiplies. Induction handles every listed product, irrespective of differences in residue fields, depths and forms. Full-ring constants attain equality by surjectivity and force the multiplier to be at least $|R|$. A zero mass annihilates every product. Taking indicators completes Theorem~\ref{thm:rigid}.
+
+\section{Effective stability}\label{sec:effective}
+
+Use the notation $E_Y,d_Y$ of Section~1 for each factor or subproduct $Y$, with its own forms and allowed ideals. For the local results, fix a DVR $\mathcal O$ with
+uniformizer $\pi$ and residue field $K$ of odd order $q\ge19$.
+Write $R_k=\mathcal O/(\pi^k)$ and use $R_0$ for the singleton.
+Assume $F=ax^2+bxy+cy^2$ over $R_k$ has $a,c$ units and discriminant
+a nonzero square modulo $\pi$. Use its reduction at each smaller
+depth. In particular $E_{R_0}=d_{R_0}=0$.
+
+\begin{lemma}[Effective residue dichotomy]\label{lem:stab-dichotomy}
+Let $A,B$ be probability weights on $K$, with $P=\max_{x,y}A_xB_y$,
+$p=\min_{x,y}A_xB_y$, and $e_0=S(A,B)-1$ for the strengthened
+residue functional of Proposition~\ref{prop:res}.
+If $e_0\le e\le1/(4q^2)$, then
+\[
+ P-p\le3e\qquad\text{or}\qquad A_0,B_0\ge7/8 .
+\]
+\end{lemma}
+\begin{proof}
+Set $c_0=A_0B_0$, $l=L_0$ and $H=\max_{t\ne0}L_t$, with the
+origin excluded in $L_0$. For $c_0\le l$, the strengthened numerator is
+the ordinary one. Each level in $(p,P]$ is a nonempty proper Ferrers
+graph, so its integer slack is at least one by Lemma~\ref{lem:field}.
+Integrating gives $P-p\le e_0$.
+
+Suppose $c_0>l$. Put $s=\sqrt{l/c_0}$ and $h=\min(c_0,H)$.
+If $l>0$, a maximizing punctured zero pair has two nonzero coordinates.
+The two pairs obtained by crossing it with the origin have nonzero
+outputs and products multiplying to $c_0l$. Hence $H\ge\sqrt{c_0l}$
+and $h\ge c_0s$. The latter inequality also holds if $l=0$.
+
+Write $G_z=\{(x,y):A_xB_y\ge z\}$. As in Proposition~\ref{prop:res},
+$e_0$ is the integral of $q|F(G_z\setminus\{(0,0)\})|-|G_z|$
+plus $(c_0-ql)_+$. Outside $(l,c_0]$, deletion preserves the image
+and the integral is at least $P-c_0+l-p$, the total length of the
+proper nonempty levels there. On $(l,h]$, the integrand is at least
+$\delta=8q/19$ by the distinguished bound in Lemma~\ref{lem:field}.
+On $(h,c_0]$ it is at least $-1$.
+If $s\ge1/\sqrt q$, the contribution from $(l,c_0]$ is at least
+\[
+ (\delta+1)h-\delta l-c_0
+ \ge c_0(1-s)(\delta s-1)\ge(c_0-l)/3 .
+\]
+Indeed $\delta/\sqrt q-1\ge8/\sqrt{19}-1>2/3$ and $1+s\le2$.
+Including the outside levels gives $P-p\le3e_0$.
+
+If $s<1/\sqrt q$, the contribution from $(l,c_0]$, together with the
+correction $c_0-ql$, is at least
+\[
+ (\delta+1)h-(\delta+q)l
+ \ge (\sqrt q-1)(\delta/\sqrt q-1)h\ge2h .
+\]
+Here $l\le sh$, also when $l=0$, and $q\ge19$. Thus
+$e\ge P-c_0+2h$. Averaging all $q^2$ products gives $P\ge q^{-2}$,
+so $c_0\ge q^{-2}-e>e/2\ge h$. It follows that $H=h$ and that
+all noncentral cells have product at most $h$, including those on the
+zero fiber where the bound is $l\le h$. Therefore
+$1-c_0\le(q^2-1)e/2\le1/8$. Since $A_0,B_0\le1$, each is at least
+$7/8$.
+\end{proof}
+
+\begin{lemma}[Uniform terminal estimate]\label{lem:stab-terminal}
+Let $k\ge1$ and let $\alpha,\beta$ be probability weights on $R_k$ with
+$e=E_{R_k}(\alpha,\beta)\le1/(4q^2)$. Let $A,B$ be their
+residue-class masses and $P,p$ the extrema of $A_xB_y$ on $K^2$.
+If $P-p\le3e$, then
+\[
+ \|\alpha-\mu_{R_k}\|_1+\|\beta-\mu_{R_k}\|_1\le16q^2e .
+\]
+\end{lemma}
+\begin{proof}
+Since the average cell product is $q^{-2}$, we have $p\ge q^{-2}-3e$.
+Fixing a coordinate at which $B$ has mass at least $1/q$ bounds the
+oscillation of $A$ by $q(P-p)$. The same argument for $B$ gives
+$\max A,\max B\le q^{-1}+3qe$.
+Put $N=q^k$ and $W_t=N\sum_{T\equiv t\bmod\pi}M(T)$.
+Each residue target has a smooth representative, so the smooth block
+bound gives $W_t\ge qp$, and $\sum_tW_t=1+e$.
+
+Fix $x\in R_k$. Exactly one $v_*\in K$ satisfies
+$\partial_yF(\bar x,v_*)=0$, since $2c$ is a unit.
+For each remaining $v$ the map $y\mapsto F(x,y)$ is a bijection between
+the indicated input and output residue classes. Hence
+$N\alpha_x B_v\le W_{F(\bar x,v)}$.
+Each residue output occurs at most twice as $v$ varies since the
+coefficient of $v^2$ is a unit. Summing the baseline $qp$ on the $q-1$
+good residues and charging each excess $W_t-qp$ at most twice gives
+\[
+ N\alpha_x(1-B_{v_*})\le(q-1)qp+2(1+e-q^2p)
+                 \le(q-1)/q+[2+3q(q+1)]e .
+\]
+Now $1-B_{v_*}\ge(q-1)/q-3qe\ge1-7/(4q)>0$. Consequently
+\[
+ N\alpha_x-1\le\frac{2+3q(q+2)}{1-7/(4q)}e\le4q^2e .
+\]
+The last inequality follows from $q^2-13q-2>0$. For each $y$, the
+corresponding column argument uses the $q-1$ residues where
+$\partial_xF\ne0$ and the unit coefficient $a$ of $x^2$.
+It gives $N\beta_y-1\le4q^2e$. Each probability's distance to
+$\mu_{R_k}$ is twice its total positive excess, giving the stated bound.
+\end{proof}
+
+When both inputs concentrate on the central residue, the comparison ideal may lie deeper in the ring. To iterate the descent uniformly in depth we charge the cost of lifting back to the \emph{drop} in deficit at that step.
+
+\begin{lemma}[Cost of one singular descent]\label{lem:stab-descent}
+Let $k\ge1$ and let $\alpha,\beta$ be probability weights on $R_k$ with
+$e=E_{R_k}(\alpha,\beta)\le1/(4q^2)$. Suppose both residue masses
+$A_*=A_0$, $B_*=B_0$ are at least $7/8$. Then $k\ge2$. For
+$\xi\in R_{k-2}$ put
+\[
+ f(\xi)=\max_{X\in R_{k-1},\, X\bmod\pi^{k-2}=\xi}\alpha_{\pi X},
+ \qquad
+ g(\xi)=\max_{X\in R_{k-1},\, X\bmod\pi^{k-2}=\xi}\beta_{\pi X}.
+\]
+Let $f'=f/\sum f$, $g'=g/\sum g$, and $e'=E_{R_{k-2}}(f',g')$.
+Let $T$ distribute each mass at $\xi$ equally over its $q$
+corresponding central lifts in $R_k$, giving mass zero elsewhere. Then
+\[
+ 0\le e'\le e,\qquad
+ \|\alpha-Tf'\|_1+\|\beta-Tg'\|_1\le8(e-e').
+\]
+The lift $T$ is an $\ell^1$ isometry and sends
+$\mu_{\pi^jR_{k-2}}$ to $\mu_{\pi^{j+1}R_k}$ whenever $2j\le k-2$.
+\end{lemma}
+\begin{proof}
+At depth one the contribution of the origin already gives
+$1+e\ge qA_*B_*\ge q(7/8)^2>1+1/(4q^2)$.
+Thus $k\ge2$. Put $v=2-A_*-B_*$ and
+$s=q\sum f\ge A_*$, $t=q\sum g\ge B_*$, since each maximum dominates
+the average of its $q$ entries. Both normalizing masses are positive.
+Theorem~\ref{thm:rigid} gives $e'\ge0$ at positive depth; at depth zero
+$e'=0$. The sum of maxima restricted to central pairs contributes exactly
+$st(1+e')$ after multiplication by $q^k$, by the homogeneity identity
+and independence of the two discarded digits. Nonzero residue targets
+are disjoint from this contribution. Each receives at most four
+punctured axis pairs. These pairs have total weight
+$B_*(1-A_*)+A_*(1-B_*)$. The smooth bound at nonzero targets therefore gives
+\begin{align*}
+ e&\ge st e'+(st-A_*B_*)+A_*B_*-1
+             +\tfrac q4[B_*(1-A_*)+A_*(1-B_*)]\\
+  &\ge st e'+\tfrac78[(s-A_*)+(t-B_*)]+\tfrac{17}{32}v .
+\end{align*}
+Indeed $1-A_*B_*\le v$, $st-A_*B_*=(s-A_*)t+A_*(t-B_*)$, and
+$(7/4)(7/8)-1=17/32$ suffices since $q\ge7$. Also
+$st\ge A_*B_*\ge1-v\ge3/4$, so $e'\le4e/3\le1/4$.
+Subtracting $e'$ incurs a loss at most $v e'$ from the first term.
+This gives
+\[
+ e-e'\ge\tfrac14\{v+(s-A_*)+(t-B_*)\}.
+\]
+The envelope repeating $f$ on its $q$ central lifts has mass $s$
+and distance $(1-A_*)+(s-A_*)$ from $\alpha$. Normalizing this envelope
+costs $|s-1|\le(1-A_*)+(s-A_*)$ and gives $Tf'$.
+Adding the corresponding bound for $\beta$ gives a total cost of
+at most $2[v+(s-A_*)+(t-B_*)]\le8(e-e')$.
+Equal splitting over disjoint sets of $q$ lifts is an isometry.
+The central lifts of $\pi^jR_{k-2}$ form $\pi^{j+1}R_k$ for admissible
+$j$, including $k=2,j=0$, so the uniform laws are sent as claimed.
+\end{proof}
+
+\begin{proposition}[All depths in one factor]\label{prop:stab-local}
+For every $k\ge1$ and every pair of probability weights on $R_k$,
+$d_{R_k}(\alpha,\beta)\le16q^2 E_{R_k}(\alpha,\beta)$.
+\end{proposition}
+\begin{proof}
+Write $e=E_{R_k}(\alpha,\beta)$. For $e>1/(4q^2)$ use $d_{R_k}\le4$.
+Otherwise the local lifting bound, including its depth-one case, gives
+$S(A,B)-1\le e$ for the residue masses. Apply
+Lemma~\ref{lem:stab-dichotomy}. If $P-p\le3e$, terminate at the
+full ring using Lemma~\ref{lem:stab-terminal}. In the other case
+Lemma~\ref{lem:stab-descent} lowers the depth by two and gives a
+deficit no larger than the entering deficit, preserving the threshold
+$1/(4q^2)$. Repeat, terminating also at depth zero with zero cost.
+If there are $j$ descents, write $e=e_0,e_1,\ldots,e_j$ for their
+successive deficits. Lifting the terminal uniform law through the $j$
+isometries gives the law on $\pi^jR_k$ with $2j\le k$.
+The triangle inequality and the one-step estimate bound the total distance by
+\[
+ \sum_{i=0}^{j-1}8(e_i-e_{i+1})+16q^2 e_j
+   =8(e-e_j)+16q^2e_j\le16q^2e .
+\]
+In particular each singular step is charged to a decrease in deficit. The number of steps can grow with the depth, but their combined charge is at most $8(e-e_j)$.
+\end{proof}
+
+The slice calculation of Section~\ref{sec:slices} bounds the outer deficit. With correlated coordinates the inner law may change from row to row, and its preferred ideal may change with it. The next proposition uses rows sharing a neighbor to select one inner ideal for the two inputs.
+
+\begin{proposition}[Alignment of correlated product slices]\label{prop:stab-align}
+Let $X=R_k$ with $k\ge1$ be a local factor as above, and let $Z$ be a nonempty
+product of factors meeting Theorem~\ref{thm:rigid}'s hypotheses, with their
+own residue orders, depths and forms. Suppose
+$d_Z(p,r)\le C_Z E_Z(p,r)$ for every pair of probability weights on $Z$.
+Set $C_X=16q^2$. Then every pair of probability weights on $R=X\times Z$
+satisfies
+\[
+ d_R\le(17 C_X+8 C_Z+4 C_X C_Z)E_R .
+\]
+\end{proposition}
+\begin{proof}
+Write $n=|X|$, $m=|Z|$, $E=E_R(\alpha,\beta)$. Let $a_x,b_y$
+be the outer row masses and $p_x,r_y$ their normalized inner rows,
+assigning an arbitrary probability to each row of zero mass. Put
+\[
+ H_t=m\sum_u\max_{F_X(x,y)=t,\,F_Z(z,w)=u}
+                        \alpha(x,z)\beta(y,w) .
+\]
+Then $n\sum_t H_t=1+E$. For every outer pair,
+$H_{F_X(x,y)}\ge a_x b_y(1+E_Z(p_x,r_y))$.
+Since every inner deficit is nonnegative, $E_X(a,b)\le E$.
+Choose an outer ideal $I=\pi^j X$, $2j\le k$, minimizing the joint
+distance of $a,b$, and put $N=|I|$, $L=\pi^{2j}X$. By
+Proposition~\ref{prop:stab-local},
+$\eta=\|a-\mu_I\|_1+\|b-\mu_I\|_1\le C_X E$. The cardinalities give
+$|L|=N^2/n$.
+
+We construct a probability $\sigma$ on $I^2$ with both inputs uniform
+on $I$ and output uniform on $L$. For $k=2j$ use all pairs, whose output
+is zero. For $k>2j$ divide the two inputs by $\pi^j$ and reduce to
+depth $k-2j$, with $q^j$ lifts per reduced input. By simple root lifting
+write the reduced form as $a(X'-\rho Y')(X'-\tau Y')$, where
+$a,\rho,\tau,\rho-\tau$ are units. Retain the pairs with
+$X'-\rho Y'$ a unit and use the uniform law on the retained edges.
+Each row and column has degree $\kappa N$, with $\kappa=1-1/q$,
+because one residue class of the other variable is excluded.
+In the two invertible linear coordinates the first entry is uniform on
+the units and the second independently uniform on the ring. Their product
+times $a$ is therefore uniform, and multiplying by $\pi^{2j}$ gives the
+required output law. At the boundary $k=2j$ the same degree notation has
+$\kappa=1$.
+
+Take $\lambda=\min(1,Na_x)\min(1,Nb_y)$. The uniform marginals give
+\[
+ \mathbb E_\sigma(1-\lambda)
+ \le\sum_{x\in I}(1/N-a_x)_++\sum_{y\in I}(1/N-b_y)_+=\eta/2 .
+\]
+Also $N^2H_{F_X(x,y)}\ge\lambda(1+E_Z(p_x,r_y))$. The uniform output,
+$N^2/|L|=n$, and $H_t\ge0$ imply
+$\mathbb E_\sigma[\lambda E_Z]\le E+\eta/2$.
+Under the hypothesis on $Z$, the mean inner distance consequently satisfies
+\[
+ s=\mathbb E_\sigma d_Z(p_x,r_y)\le C_Z(E+\eta/2)+2\eta .
+\]
+The weight $1-\lambda$ incurs at most four times its mass since $d_Z\le4$.
+
+Let $s_x$ be the mean distance $d_Z(p_x,r_y)$ over neighbors of $x$.
+Two left vertices $x,x'$ have at least $(2\kappa-1)N$ common neighbors.
+For any such $y$, $\|p_x-p_{x'}\|_1\le d_Z(p_x,r_y)+d_Z(p_{x'},r_y)$,
+by the triangle inequality through $r_y$. Average over the common
+neighbors to get
+$\|p_x-p_{x'}\|_1\le\kappa(s_x+s_{x'})/(2\kappa-1)$.
+Choose $x_0$ with $s_{x_0}\le s$ and a neighbor $y_0$ with
+$d_Z(p_{x_0},r_{y_0})\le s$. For an inner ideal $J$ attaining that minimum,
+$\|p_{x_0}-\mu_J\|_1\le s$. Averaging the preceding comparison with $x_0$
+bounds the uniform left average distance to $\mu_J$ by
+$[1+2\kappa/(2\kappa-1)]s$. The uniform right average distance is at most
+this left average plus $s$, by the triangle inequality along a random edge.
+The sum is at most $[3+4\kappa/(2\kappa-1)]s\le8s$, using $q\ge19$.
+Replacing $\mu_I$ by the original row masses costs $\eta$ in total,
+including rows off $I$. The common ideal $I\times J$ thus gives
+\[
+ d_R\le\eta+8s\le(17 C_X+8 C_Z+4 C_X C_Z)E .
+\]
+\end{proof}
+
+\begin{proposition}[Sharpness of the deficit exponent]\label{prop:stab-sharp}
+Fix any list of residue fields and forms satisfying the hypotheses of
+Theorem~\ref{thm:rigid} at depths $k_i=1$. For every $0<h<1$ there
+are independent product inputs for which
+\[
+ E_R=h(q_1-1)/2,\qquad d_R=2h(1-1/q_1)=4E_R/q_1 .
+\]
+\end{proposition}
+\begin{proof}
+Only the full ring is an admissible comparison ideal. In the first field
+take $\alpha_1=(1-h)\mu_{R_1}+h\one_{\{0\}}$, $\beta_1=\mu_{R_1}$,
+and use independent uniform coordinates elsewhere. The uniform factors
+contribute one to the normalized functional since fiber maxima factor,
+and summing out those coordinates preserves the first-factor distance.
+In the first field row zero represents exactly $(q_1+1)/2$ outputs,
+since $F_1(0,y)=c_1y^2$ with $c_1$ a unit. On these outputs the largest
+available value of $\alpha_1$ is $(1-h)/q_1+h$ and on all other outputs
+it is $(1-h)/q_1$ by surjectivity. Multiplying each fiber maximum by
+$q_1$ cancels the uniform mass $\beta_1$. Summing proves the stated
+deficit; the positive excess of $\alpha_1$ at the origin is
+$h(1-1/q_1)$, giving the stated distance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eff}]
+Proposition~\ref{prop:stab-local} gives $C_{(q)}=16q^2$ for one factor.
+In Proposition~\ref{prop:stab-align} we may take upper bounds $C_X,C_Z$
+at least $16\cdot19^2$. Thus $17/C_Z+8/C_X\le2$, so the product
+constant is at most $6C_X C_Z$. Inducting on the number of factors gives
+$6^{r-1}\prod_i(16q_i^2)$, uniformly in depths and coefficient lifts.
+The joint distance is also bounded by four. For a fixed list, letting
+$h\downarrow0$ in Proposition~\ref{prop:stab-sharp} excludes a modulus
+$o(E_R)$.
+\end{proof}
+
+\section{Two consequences of stability}\label{sec:consequences}
+\begin{corollary}[Product weights]\label{cor:product}
+If $\alpha=\bigotimes_{i=1}^r\alpha_i$ and $\beta=\bigotimes_{i=1}^r\beta_i$ are probability weights, then
+\[
+ d_R(\alpha,\beta)\le
+ \min\!\left\{4,\;16\big(\max_i q_i^2\big) E_R(\alpha,\beta)\right\}.
+\]
+In particular the constant is independent of $r$ when the residue orders are bounded.
+\end{corollary}
+\begin{proof}
+Take the factors to be probabilities. Indeed, normalizing them individually preserves the tensor whenever its total mass is one. Let $E_i=\Phi_{F_i}(\alpha_i,\beta_i)-1\ge0$. Each output fiber is the product of its coordinate fibers. Separate coordinate maximizers therefore give $M(t)=\prod_i M_i(t_i)$, where $M_i$ is the corresponding local fiber maximum. Summing over all $t$ gives the exact factorization
+\[
+ 1+E_R=\prod_i(1+E_i)\ge1+\sum_i E_i .
+\]
+Choose $I_i$ minimizing the joint distance $d_{R_i}$ for the $i$th local pair. Then $I=\prod_i I_i$ is allowed and $\mu_I=\bigotimes_i\mu_{I_i}$.
+For probability measures $p_i,p_i'$,
+\[
+ \left\|\bigotimes_i p_i-\bigotimes_i p_i'\right\|_1
+ \le\sum_i\|p_i-p_i'\|_1 .
+\]
+Indeed, replace one factor at a time. The norm of each difference equals the norm of its changed factor, since all the other factors have mass one. Apply this bound to both inputs and use the one-factor estimate of Theorem~\ref{thm:eff}:
+\[
+ d_R\le\sum_i d_{R_i}\le16\sum_i q_i^2 E_i
+ \le16\big(\max_i q_i^2\big)E_R .
+\]
+The joint distance is also at most four. This deduction needs only the one-factor estimate. For arbitrary correlated weights the fiber maxima need not factor, which is why Theorem~\ref{thm:eff} requires slice alignment.
+\end{proof}
+
+\begin{corollary}[Stability for sets]\label{cor:sets}
+For nonempty $B,C\subseteq R$, put
+\[
+ \delta=\frac{|R|\,|F(B,C)|}{|B||C|}-1,\qquad S_1=B,\quad S_2=C.
+\]
+There is one $I\in\mathcal I_R$ such that, with $m_j=\max\{|S_j|,|I|\}$,
+\[
+ \sum_{j=1}^2
+ \frac{|S_j\triangle I|+\big|\,|S_j|-|I|\,\big|}{m_j}
+ \ \le\ \min\{4,C_{\mathbf q}\delta\},
+ \qquad C_{\mathbf q}=6^{r-1}\prod_{i=1}^r(16q_i^2).
+\]
+In particular the sum of the two normalized symmetric differences
+$|B\triangle I|/m_1+|C\triangle I|/m_2$ obeys the same bound.
+\end{corollary}
+\begin{proof}
+For $(\mu_B,\mu_C)$ the maximum is $1/(|B||C|)$ on $F(B,C)$ and zero elsewhere, so $E_R=\delta$. Choose the common ideal from Theorem~\ref{thm:eff}. For any nonempty $S$, put $m=\max\{|S|,|I|\}$ and $h=|S\cap I|$. The two uniform laws have total common mass $\sum_x\min\{\mu_S(x),\mu_I(x)\}=h/m$. Hence
+\[
+ \|\mu_S-\mu_I\|_1=2(1-h/m)
+ =\frac{|S\triangle I|+\big|\,|S|-|I|\,\big|}{m}.
+\]
+Applying this identity to each input gives the assertion, including when $B=C$.
+\end{proof}
+
+\section{Stability with one uniform ideal input}\label{sec:one-uniform}
+Fix an allowed ideal $I=\prod_i I_i$, where $I_i=\pi_i^{s_i}R_i$. Write $L=\prod_i L_i$ with $L_i=\pi_i^{2s_i}R_i$. Each factor has $|I_i|=q_i^{k_i-s_i}$ and $|L_i|=q_i^{k_i-2s_i}$, so $|R|\,|L|=|I|^2$. Homogeneity gives $F(I,I)\subseteq L$. The affine selector in the proof below reaches every element of $L$, giving equality. When the second input is $\mu_I$, only the first input law varies.
+
+\begin{theorem}[Optimal coefficient for one uniform ideal input]\label{thm:one-uniform}
+Under the hypotheses of Theorem~\ref{thm:rigid}, every probability law $\alpha$ on $R$ satisfies
+\[
+ d_R(\alpha,\mu_I)=\|\alpha-\mu_I\|_1
+         \le \min\{2,\,2 E_R(\alpha,\mu_I)\}.
+\]
+The same bound holds with the inputs interchanged. The coefficient two is optimal even for a fixed admissible residue order and a fixed number of factors when the quotient depths may vary. For every subset $S\subseteq I$, including sets with correlated coordinates, one has
+\begin{equation}\label{eq:two-expansion}
+ \frac{|F(S,I)|}{|L|}\ \ge\ 1-\left(1-\frac{|S|}{|I|}\right)^2 .
+\end{equation}
+\end{theorem}
+
+\subsection{The exact reduction to sets}
+Let $p(S)=|S|/|I|$ and $v(S)=|F(S,I)|/|L|$. We equip $I$ and $L$ with uniform probability.
+\begin{proposition}[The best coefficient for laws supported on an ideal]\label{prop:coarea}
+For $C>0$, the estimate $\|\alpha-\mu_I\|_1\le C E_R(\alpha,\mu_I)$ for every probability law supported on $I$ is equivalent to
+\[
+ v(S)-p(S)\ \ge\ (2/C)\,p(S)(1-p(S))\qquad(S\subseteq I).
+\]
+For fixed data the least such coefficient is
+\[
+ C_{\mathrm{supp}}(I,F)
+   =\max_{\varnothing\ne S\subsetneq I}
+      \frac{2p(S)(1-p(S))}{v(S)-p(S)} .
+\]
+\end{proposition}
+\begin{proof}
+For nonempty $S$, take $\alpha=\mu_S$. Its distance from $\mu_I$ is $2(1-p(S))$. The normalized functional is $v(S)/p(S)$ by $|R|\,|L|=|I|^2$. This proves necessity, including the trivial full-set case; the empty set satisfies the set estimate directly.
+
+Conversely put $g=|I|\alpha$ on $I$ and $S_z=\{x:g(x)>z\}$. At output $t\in L$ take the maximum of $g$ over rows $x$ that can reach $t$ with some $y\in I$. Its superlevel set is precisely $F(S_z,I)$, and its uniform mean is $\Phi_F(\alpha,\mu_I)$. Integrating the levels of this maximum and of $g$ gives
+\[
+ E_R(\alpha,\mu_I)=\int_0^\infty [v(S_z)-p(S_z)]\,dz .
+\]
+For independent uniform $X,X'$ on $I$, the integral of $2p(S_z)(1-p(S_z))$ equals $\mathbb E|g(X)-g(X')|$. Since $\mathbb E g(X')=1$, conditional Jensen gives $\mathbb E|g(X)-g(X')|\ge\mathbb E|g(X)-1|=\|\alpha-\mu_I\|_1$. This proves sufficiency. For every nonempty proper $S$, the independently proved neighborhood estimate \eqref{eq:two-expansion} below gives $v(S)-p(S)\ge p(S)(1-p(S))>0$. The derivation of \eqref{eq:two-expansion} from Lemmas~\ref{lem:dual-product}--\ref{lem:one-column} uses only neighborhoods. Taking the maximum in the set criterion now gives the formula. Here $|I|>1$ since $r\ge1$, $k_i\ge1$ and $2s_i\le k_i$.
+\end{proof}
+
+\subsection{A neighborhood inequality that passes to products}
+For a relation between a finite input space $X$ and output space $T$, denote the forward neighborhood of $S\subseteq X$ by $N^+(S)$ and the inverse neighborhood of $B\subseteq T$ by $N^-(B)$. Use probability measures $\mu,\nu$ on the respective spaces. In our application $x\sim t$ means $t=F(x,y)$ for some $y\in I$.
+
+\begin{lemma}[Dual neighborhoods and products]\label{lem:dual-product}
+The inequality $\nu(N^+(S))\ge1-(1-\mu(S))^2$ for every $S$ is equivalent to
+\begin{equation}\label{eq:dual-neighbors}
+  \mu(N^-(B))\ge\sqrt{\nu(B)}\qquad(B\subseteq T).
+\end{equation}
+If each of a finite list of relations satisfies \eqref{eq:dual-neighbors}, so does the coordinatewise product relation with product measures.
+\end{lemma}
+\begin{proof}
+The absence of edges between $S$ and $B$ is equivalent both to $B\subseteq T\setminus N^+(S)$ and to $S\subseteq X\setminus N^-(B)$. Taking the full complement in each direction proves the equivalence.
+
+For $h\ge0$ on $T$ set $Mh(x)=\max_{t\sim x}h(t)$, with empty maximum zero. By integration over levels and the triangle inequality in $L^2(\nu)$, \eqref{eq:dual-neighbors} gives
+\[
+ \mathbb E_\mu Mh
+ \ge \int_0^\infty \|\one_{\{h>z\}}\|_{L^2(\nu)}\,dz
+ \ge \|h\|_{L^2(\nu)} .
+\]
+Indicators give the converse. For two factors apply the inner bound to $h(t_1,\cdot)$ and put $g_{x_2}(t_1)=M_2[h(t_1,\cdot)](x_2)$. Minkowski's inequality and the outer bound yield
+\[
+ \|h\|_{L^2(\nu_1\otimes\nu_2)}
+ \le \|\mathbb E_{x_2}g_{x_2}\|_{L^2(\nu_1)}
+ \le \mathbb E_{x_2}\|g_{x_2}\|_{L^2(\nu_1)}
+ \le \mathbb E_{x_1,x_2}(M_1g_{x_2})(x_1).
+\]
+The last maximum ranges over the entire product neighborhood. This proves the bound for arbitrary $h$ and hence for all output sets, including correlated ones. Induct on the number of factors.
+\end{proof}
+
+\begin{lemma}[A local criterion]\label{lem:dual-local}
+Suppose a coupling of $\mu,\nu$ is supported on the relation, and the conditional expectation $Kh(x)=\mathbb E[h(T)\mid X=x]$ has norm at most $1/2$ on mean-zero $L^2$ functions. If every output has inverse neighborhood of $\mu$-mass at least $1/3$, then \eqref{eq:dual-neighbors} holds.
+\end{lemma}
+\begin{proof}
+Write $b=\nu(B)$ and let $\rho$ denote the centered norm. For $b>0$, $K\one_B$ is supported on $N^-(B)$, has mean $b$, and has second moment at most $b^2+\rho^2 b(1-b)$. Cauchy--Schwarz gives the spectral neighborhood bound
+\[
+  \mu(N^-(B))\ge\frac{b}{b+\rho^2(1-b)} .
+\]
+This is the conditional-expectation form of Tanner's estimate; see \cite[Remark~2.2]{alon}. If $1/3\le u=\sqrt b<1$, then $\rho^2\le1/4\le u/(1+u)$, which makes the displayed bound at least $u$. For $0<u<1/3$ one target in $B$ already supplies enough neighbors. For $b=1$ the displayed bound gives one, and $b=0$ is immediate.
+\end{proof}
+
+\subsection{The quadratic channel on one factor}
+\begin{lemma}[The centered spectral norm]\label{lem:exact-spectrum}
+Let $S=\OO/(\pi^\ell)$, $\ell\ge1$, with odd residue order $q\ge19$. For units $A,B\in S$ let
+\[
+ Kh(x)=\mathbb E_{w\in S^\times}h(Awx+Bw^2)
+\]
+act between uniform $L^2(S)$ spaces. Its norm on the mean-zero subspace is exactly $\sqrt{2q}/(q-1)$.
+\end{lemma}
+\begin{proof}
+Divide the output by $B$ and write $X=Ax/(2B)$ and $Y=X+w$.
+The new output is $Y^2-X^2$, with $Y-X$ a unit. These changes permute
+the rows and the targets. Each fixed unit $w$ acts by the permutation
+$X\mapsto 2wX+w^2$, so the channel preserves uniform probability.
+
+First work over the residue field $\mathbb F_q$. Let $n_x(t)$ count the
+solutions $y^2-x^2=t$ with $y\ne x$, and let $d_x$ count all solutions
+of $y^2=x^2$. The scalar products of the rows satisfy
+\[
+ \sum_t n_x(t)n_z(t)=q-d_x-d_z+q\,\one_{\{x^2=z^2\}}.
+\]
+Indeed, before removing the two forbidden columns we are counting
+$(y-v)(y+v)=x^2-z^2$. Since $2$ is a unit this gives $q-1$ pairs
+when $x^2\ne z^2$ and $2q-1$ otherwise. Removing $y=x$ and $v=z$
+subtracts $d_z+d_x-1$ in both cases.
+
+For a mean-zero row function $g$, the constant term and the terms
+in $d_x,d_z$ contribute zero to the resulting quadratic form. The
+remaining sum is $q\sum_C |\sum_{x\in C}g(x)|^2$, with $C$ ranging over
+the sets of rows of equal square. Each has at most two elements,
+so the sum is at most $2q\sum_x|g(x)|^2$. The difference of the
+indicators of two distinct nonzero sign pairs attains equality. Such
+pairs exist since $q\ge19$. Dividing the row matrix by $q-1$ gives
+centered norm $\sqrt{2q}/(q-1)$ for the adjoint, and hence for the
+channel; both preserve the centered subspace.
+
+Return to $S$ and let $m=|S|/q$. Each residue has $m$ lifts, and
+there are $(q-1)m$ choices of $w$. Split the target function into
+its average on each residue and a function whose sum on every residue
+is zero. These summands are orthogonal. The first is acted on by the
+field channel. The second remains centered on every residue, since
+each affine permutation $X\mapsto 2wX+w^2$ maps one whole residue
+bijectively onto another.
+
+For a fixed row $X$, each admissible nonzero residue of $Y$ contributes
+zero on the second summand. The square map is injective on that residue:
+if $Y^2=Y'^2$ there, $Y+Y'$ is a unit and $Y=Y'$. Its image therefore
+fills the target residue after translation by $-X^2$. Only the terms
+with $\bar Y=0$ remain. Before normalization their nonnegative matrix
+has row sums at most $m$ and column sums at most $2m$. For the latter
+bound, a target $t$ and a unit $w$ determine $X=(t-w^2)/(2w)$.
+The condition $\bar Y=0$ forces $\bar w^2=-\bar t$, which allows at
+most two residues of $w$. Cauchy--Schwarz in each row, followed by
+summation over the columns, bounds the squared norm of this matrix
+by $2m^2$. After division by $((q-1)m)^2$ this gives at most
+$2/(q-1)^2$. The field value is larger, and its attaining function
+lifts to a residue-constant function on $S$. This proves the claimed
+norm at every positive depth.
+\end{proof}
+
+\begin{lemma}[Rows reaching a prescribed output]\label{lem:one-column}
+On $S=\OO/(\pi^\ell)$ at positive depth, with the hypotheses on $F$ from Theorem~\ref{thm:rigid}, each target is reached by at least a fraction $(q-3)/(2q)$ of all rows $x$, allowing $y$ to range over $S$.
+\end{lemma}
+\begin{proof}
+In the residue field put $Y=y+\bar b x/(2\bar c)$ and $X=\lambda x$, where $\lambda^2=\overline\Delta/(4\bar c^2)\ne0$. Then $\overline F/\bar c=Y^2-X^2$. The change scales the row index bijectively and translates the free variable inside each row. For a nonzero target $\tau$, there are $q-1$ pairs $(X,Y)$, since $(Y-X)(Y+X)=\tau$ and $2$ is a unit. At most two pairs have $Y=0$. Each row supplies at most two solutions, giving at least $(q-3)/2$ distinct rows with a solution $Y\ne0$. For $\tau=0$ every nonzero row supplies such a solution.
+
+At each of these solutions the derivative $\partial_y\overline F=2\bar cY$ is nonzero. Fix any lift of its row and any lift of the target. After solving modulo $\pi^j$, adjusting $y$ by $\pi^j$ times a residue digit solves the next digit because the derivative is a unit. Thus every lift of the row reaches the specified target at every positive depth.
+\end{proof}
+
+\subsection{Proof of the anchored estimate}
+\begin{proof}[Proof of Theorem~\ref{thm:one-uniform}]
+First consider one factor at positive reduced depth $\ell=k-2s$. Division of $x\in I_i$ by $\pi^s$ followed by reduction to $S=\OO/(\pi^\ell)$ gives a well-defined map with equal fibers of size $q^s$. Multiplication by $\pi^{2s}$ identifies $S$ with $L_i$ as sets. Homogeneity gives the reduced row--target relation on $S$: all possible reduced opposite inputs occur, and any reduced witness lifts to a witness in $I_i$ for the given row. Hence both neighborhood densities are preserved.
+
+Write the reduced form as $a(x-uy)(x-vy)$. Indeed, $aZ^2+bZ+c$ has two distinct nonzero roots in the residue field by the hypotheses on $a,c$ and the discriminant. A simple root lifts one digit at a time since its derivative is a unit. The two lifted roots $u,v$ have unit difference, so division by the two monic linear factors gives the stated identity. All of $u,v,u-v$ are units. Take $x$ uniform on $S$, and $w$ independently uniform on $S^\times$. The witness $y=(x-w)/u$ gives
+\[
+ t=Awx+Bw^2,\qquad A=a(1-v/u),\quad B=av/u.
+\]
+The two coefficients are units. Lemma~\ref{lem:exact-spectrum} supplies a coupling on the relation with centered norm $\sqrt{2q}/(q-1)\le1/2$. Lemma~\ref{lem:one-column} supplies inverse neighborhood density at least $(q-3)/(2q)\ge1/3$ for each target in the full relation. Lemma~\ref{lem:dual-local} now gives \eqref{eq:dual-neighbors} on this factor. If $\ell=0$, the output is a singleton reached by every row, so the same conclusion holds.
+
+A tuple of rows can reach a tuple of targets precisely when each coordinate can do so. Lemma~\ref{lem:dual-product} therefore gives \eqref{eq:two-expansion} on $I$, with no restriction on subsets. Proposition~\ref{prop:coarea} gives the coefficient two for every probability law supported in $I$.
+\smallskip\noindent\emph{Mass outside the ideal.}
+Put $q_*=\min_i q_i$. Partition $R\setminus I$ by the nonempty set $J$ of coordinates with $v_j=\operatorname{ord}_{\pi_j}(x_j)<s_j$ and by those exact valuations. For $y\in I$, the term $a_jx_j^2$ then has strictly lowest valuation in $F_j(x_j,y_j)$, namely $2v_j<2s_j\le k_j$. In the remaining coordinates $G=J^c$ the outputs lie in $L_i$. Hence the output sets of different parts, including the inside part, are disjoint.
+
+On a fixed part choose one attainable output for each row. In each good coordinate $i\in G$ with $\ell_i=k_i-2s_i>0$, let $\bar X$ be the reduction of $x_i/\pi_i^{s_i}$ to $S_i=\mathcal O_i/(\pi_i^{\ell_i})$. Set $w=1$ in the preceding calculation and choose $y_i\in I_i$ lifting $(\bar X-1)/u$ after division by $\pi_i^{s_i}$. The selected output is
+\[
+ t_i=\pi_i^{2s_i}(A\bar X+B).
+\]
+The affine map on $S_i$ is a bijection since $A$ is a unit. Division from $I_i$ onto $S_i$ has $q_i^{s_i}$ rows per fiber, since $|I_i|/|S_i|=q_i^{s_i}$. All choices of the lift of the opposite input give this same output by homogeneity. Thus each $t_i\in L_i$ has exactly $q_i^{s_i}$ selected preimages. If $\ell_i=0$, every row in $I_i$ reaches the sole output $0$ with $y_i=0$ and $|I_i|=q_i^{s_i}$. This also proves $F(I,I)=L$, by using the same selector on every coordinate.
+
+In each bad coordinate $j\in J$, choose $y_j=0$ and $t_j=a_jx_j^2$. For $x_j$ of valuation $v_j<s_j$ we have $h_j=k_j-2v_j>0$. Division by $\pi_j^{2v_j}$ and by the unit $a_j$ determines a unit square at depth $h_j$ for each attained $t_j$. It has exactly two unit roots there. Indeed the two signs of one root are distinct, and of the sum and difference of any two roots at least one is a unit. Their product vanishes, so the other vanishes. A root at depth $h_j$ has $q_j^{v_j}$ lifts as a unit at depth $k_j-v_j$. Multiplication by $\pi_j^{v_j}$ identifies those lifts with the shell rows. Each attained $t_j$ therefore has $2q_j^{v_j}$ selected preimages.
+
+Every attained output of this product selector has exactly
+\[
+ D=\prod_{j\in J}(2q_j^{v_j})\prod_{i\in G}q_i^{s_i}
+\]
+rows in the part, with empty products equal to one. For each such output its fiber maximum is at least $1/|I|$ times the average of $\alpha(x)$ over these $D$ rows. Sum over the selected outputs and multiply by $|R|$. The contribution of the part is at least its $\alpha$-mass times
+\[
+ \frac{|R|}{|I|D}=\prod_{j\in J}\frac{q_j^{s_j-v_j}}{2}\ \ge\ q_*/2 .
+\]
+The inequality uses $J\ne\varnothing$ and $q_*/2\ge1$. Because the selected output sets of distinct parts are disjoint, their contributions can be summed even if the coordinates of $\alpha$ are dependent.
+
+Let $m=\alpha(I)$, and for $m>0$ let $\alpha_0$ be the conditional law on $I$. Disjointness gives
+\[
+ E_R(\alpha,\mu_I)\ge m E_R(\alpha_0,\mu_I)+(q_*/2-1)(1-m).
+\]
+Also $\|\alpha-\mu_I\|_1\le m\|\alpha_0-\mu_I\|_1+2(1-m)$. When $m=0$ omit the terms with $\alpha_0$. Since $q_*\ge19$, $q_*/2-1\ge1$. The inside estimate absorbs the term of mass $m$, and twice the remaining deficit covers $2(1-m)$. This gives $\|\alpha-\mu_I\|_1\le2E_R$; the distance is also at most two. The triangle inequality through any competing $\mu_J$, with equality in the minimum at $J=I$, gives the stated identity for $d_R$. Exchanging the variable names and diagonal coefficients handles the other input.
+
+For sharpness take $I=R$, $N=|R|$, and $\alpha=\mu_{R\setminus\{0\}}$. Each target has more than one possible row in each positive-depth factor by Lemma~\ref{lem:one-column}, so removing the zero tuple leaves the image equal to $R$. Thus $E_R=1/(N-1)$ and $d_R=2/N$. For fixed residue order and factor count, one depth can grow without bound, giving $d_R/E_R=2(1-1/N)\to2$.
+\end{proof}
+
+\paragraph{Formal verification scope.}
+The accompanying Lean~4 formalization proves the weighted and set forms of Theorem~\ref{thm:rigid}, including the common-ideal equality cases, the depth-uniform product bound of Theorem~\ref{thm:eff}, and the optimal coefficient two in Theorem~\ref{thm:one-uniform}. The direct weighted inequality is proved first. For the formal equality classification at positive masses, normalize the two laws and apply Theorem~\ref{thm:eff} at zero deficit. A minimizing ideal then has zero distance from both laws. Conversely, the cardinality identity for an allowed ideal and its image gives equality. This order of proof uses only the direct inequality in the stability argument. The declarations \texttt{rigidity\_equality}, \texttt{stability}, and \texttt{theorem14} belong to the \texttt{SplitRigidity} namespace. Sharpness of linear order for two variable laws and sharpness of coefficient two for one uniform ideal law are verified separately.
+\paragraph{What the spectral bound alone gives.}
+For the independent product of the local couplings, the centered norm is at most $\rho=\sqrt{2q_*}/(q_*-1)$. On the orthogonal tensor summands obtained from constants and mean-zero functions, every nonconstant summand has at least one centered factor. This is Witsenhausen's maximal-correlation tensorization \cite{wits}; see also \cite[Theorem~2]{maxcorr}. Apply the second-moment argument of Lemma~\ref{lem:dual-local} to the adjoint channel and a source set of mass $p$. Its forward neighborhood has mass at least
+\[
+ \frac{p}{p+\rho^2(1-p)}\ge p+(1-\rho^2)p(1-p).
+\]
+Proposition~\ref{prop:coarea} and the exterior estimate then give the earlier coefficient $D(q_*)=2/(1-2q_* /(q_*-1)^2)$. This approaches two as $q_*\to\infty$. The field block already attains the spectral norm. The improvement at fixed $q_*$ uses the additional row count for individual targets and tensorizes the resulting neighborhood inequality.
+
+\section{Boundary examples and related results}
+Over $\F_5$ the nonzero squares are $1,4$. With $F=x^2+y^2$ and $B=C=\F_5^\times$, the image is $\{0,2,3\}$ and $15<16$. This gives a same-set failure even though both diagonals are units and $\Delta=-4$ is a nonzero square. For $F=xy$, $B=\{0\}$ and $C=R$ give $|R|\,|F(B,C)|=|B||C|$. One missing unit diagonal already permits this phenomenon: $F=x(x+y)$ has the same zero row and unit discriminant. With nonunit discriminant, $F=(x+y)^2$ over any odd field has unit diagonals and takes only $(q+1)/2$ values on the full square, violating the inequality. The first and last examples violate the same-set inequality. The zero-row examples concern the equality classification for two separately chosen sets.
+
+For translations $\widetilde F(x,y)=F(x-h,y-j)+t_0$, the image inequality of Theorem~\ref{thm:rigid} follows by changing each input and relabeling the outputs. Its positive-mass equality supports are $h+I,j+I$ with the same $I\in\mathcal I_R$; translating the comparison measures gives the same stability bound. Independent unit scalings in each coordinate likewise act by bijections and preserve every ideal.
+\paragraph{Relation to the earlier results.}
+Earlier public calculations for $Q=x^2+xy+y^2$ treated the weighted local inequality and some correlated restrictions~\cite{earlier,companion}. The author subsequently obtained the common-ideal classification and fixed-residue-list linear stability for this particular form. In the one-factor estimate the coefficient $16$ applied below a field-dependent threshold. Here the constant is explicit over the full deficit range, the mixed coefficient can vanish, and the diagonal coefficients can have different square classes. For instance $(x-y)(x-2y)$ over $\F_{19}$ has nonsquare diagonal ratio. For the output $1$, row zero has degree zero and column zero has degree two. Separate unit scalings preserve the square class of $a/c$ and the invariant $b^2/(ac)$. A linear change mixing the inputs preserves total fiber sizes but can destroy the Cartesian structure of the input weights.
+
+\paragraph{Related inequalities.}
+For a deterministic finite channel, Liu, Courtade, Cuff and Verd\'u~\cite[Theorem~6 and Remark~2]{lccv} identify the fiber maximum with the least admissible output majorant. With uniform reference laws and both input exponents one, our inequality is equivalent to the existence, for every pair of input marginals, of a coupling with
+\[
+ H(F(X,Y))\ge H(X)+H(Y)-\log |R|,
+\]
+where $H$ is Shannon entropy. At this stage the entropy condition still has to be verified for the given channel: even the constant channel fails it for uniform marginals on a set of size greater than one. Once the one-factor inequalities hold, their tensorization already gives the product inequality for arbitrary coordinate dependence (see \cite[\S V.B, following (140)]{lccvproduct}). The active-slice equality argument in Section~\ref{sec:lifting} and the quantitative alignment in Proposition~\ref{prop:stab-align} supply the inverse conclusions. Corollary~\ref{cor:product} is an elementary consequence of the local stability bound and exact factorization.
+For one valuation ring of size $q^k$ and a unit mixed coefficient, The, Tran, Ham and Vinh~\cite[Theorem~1.4]{valuation} apply to $F(x,y)+z$ with third input $\{0\}$. Their incidence estimate gives $|F(B,C)|\ge |B||C|/(8q^{2k-1})$. Theorem~\ref{thm:rigid} gives $|B||C|/q^k$ and identifies equality throughout our split family. Eisner and Tao, following Fournier, prove an inverse Young inequality \cite[Proposition~5.4]{et}. It starts from near equality in a mixed norm of products of translates. It gives closeness to two cosets of a common compact open subgroup. A deduction here would need to control the translate deficit by the quadratic deficit and force both cosets to be one centered ideal with the half-depth cutoff.
+
+For the one-ideal-input theorem, the finite forward--reverse Brascamp--Lieb equivalence also applies to the edge space $\{(x,t):x\sim t\}$ with uniform references on its two projections \cite[Theorem~4, (44)--(46)]{lccvproduct}. Use the target projection with exponent $1/2$ and test function $h^2$, and the row projection with exponent one. The least admissible row function is $Mh$. Thus $\|h\|_{L^2(T)}\le\mathbb E_X Mh$ is equivalent to the following entropy statement: every target law $P_T$ admits an edge-supported coupling whose row marginal satisfies $D(P_X\|U_X)\le\tfrac12 D(P_T\|U_T)$, where $D$ denotes relative entropy and $U$ the uniform law. This identifies the general duality and product mechanism. The one-factor exponent requires an estimate for the specific incidence relation. Ahlswede and G\'acs \cite[Theorem~1]{ag} give a dimension-independent power for repetitions of a fixed indecomposable channel. Their exponent depends on that channel.
+
+Nica's spectrum of unimodular-vector dot-product graphs \cite[Theorem~1.8]{nica} concerns a different kernel. His Gauss-sum estimates \cite[Lemmas~9.1--9.2]{nica} give an alternative bound after an alternative Fourier decomposition of the same channel by additive conductor. On $S_h=\OO/(\pi^h)$ put $U_h=S_h^\times$ and $D_h=|U_h|$. Index the conductor-$h$ frequencies by units using a primitive additive character of $S_h$. As $w$ varies, the new frequency associated with $v\in U_h$ is $r=Avw$, and the corresponding phase is $Br^2/(A^2v)$. A multiplicative character $c_{v'}=\chi(v')$ on $U_h$ maps to a scalar multiple of $\chi(r)^2$, with scalar of modulus at most $\sqrt{q^h}/D_h$. Each output character has at most two such preimages, since the unit group modulo its squares has order two. Orthogonality recovers the bound $\sqrt{2q^h}/D_h$. Our proof also exhibits attainment on the field block. The support argument uses the full quadratic relation with the second variable free, including its nonsingular rows. In fact, at every reduced depth the discriminant has a unit square root $d$ by simple-root lifting. The bijections $X=dx/(2c)$ and $Y=y+bx/(2c)$ in each row give $F/c=Y^2-X^2$. A square-root neighborhood theorem for this one relation, with uniform row and target measures at all covered depths, would give the full interior estimate. An arbitrary restriction on the second input does not survive the row-dependent translation.
+
+\section{Dimension dependence and the real image problem}\label{sec:dimension}
+Fix an odd prime power $q\ge19$. For each $r\ge1$ define
+\[
+ K_r(q)=\sup\left\{\frac{d_R(\alpha,\beta)}{E_R(\alpha,\beta)}:
+                       E_R(\alpha,\beta)>0\right\}.
+\]
+The supremum ranges over every $r$-fold product in Theorem~\ref{thm:rigid} with all $q_i=q$, all DVRs and positive depths, all admissible coefficient triples on those quotients, and all probability pairs, with arbitrary dependence among coordinates. The punctured uniform law in Theorem~\ref{thm:one-uniform} and Theorem~\ref{thm:eff} give
+\[
+ 2\le K_r(q)\le 6^{r-1}(16q^2)^r .
+\]
+Corollary~\ref{cor:product} bounds the ratio by $16q^2$ for product weights at every $r$. When one input is uniform on an allowed ideal, Theorem~\ref{thm:one-uniform} gives two as the least coefficient uniform over quotient depths for each fixed $q$ and $r$. Is $\sup_{r\ge1}K_r(q)$ finite for two freely varying input laws?
+
+An unbounded sequence of ratios $d_R/E_R$ would disprove a dimension-free \emph{linear} bound. Since $d_R\le4$, such a sequence has $E_R\to0$, but $d_R$ could also tend to zero. To rule out \emph{every} dimension-free stability modulus requires a sequence with $E_R\to0$ and $d_R\ge c>0$. Indeed the smallest nondecreasing candidate modulus is the supremum of $d_R$ over all dimensions and all admissible data with $E_R\le\varepsilon$. It tends to zero exactly when such a sequence is absent.
+
+\paragraph{Return to real images.}\label{par:real}
+Nondegeneracy of a quadratic form and the Elekes--R\'onyai special forms describe different properties. For example, $F=x^2+y^2$ is nondegenerate and satisfies Theorem~\ref{thm:rigid} over $\mathbb F_{29}$, where $-4=5^2$. Over $\mathbb R$ it has additive form. On $A_n=\{\sqrt j:1\le j\le n\}$ its values are all integers from $2$ to $2n$, an image of size $2n-1$. Here it is the choice of inputs whose squares form an arithmetic progression that makes the real image small.
+
+For $Q=x^2+xy+y^2$, a test case also mentioned by Liu \cite[Remark~1.3]{jihaoliu}, the real question remains whether some fixed $c>0$ and arbitrarily large finite $A\subset\mathbb R$ satisfy $|Q(A,A)|\le |A|^{2-c}$. At fixed input-population and output-capacity bounds, for every covered split quadratic, at every stated depth and on every finite product, the least possible residue factor in \eqref{eq:certificate} is one. Equality selects the common allowed ideals, and Corollary~\ref{cor:sets} bounds the distance of both sets from one such ideal near equality. For positive prescribed sizes that cannot both equal the cardinality of an allowed ideal, the inequality is strict. Determining the exact minimum at such sizes is a separate problem. The real question requires information beyond this residue comparison.
+
+\clearpage
+\paragraph{Computational assistance.}
+OpenAI Codex assisted with proof reconstruction, Lean formalization,
+source comparison and editing. The accompanying
+verification record identifies the statements checked by the Lean kernel,
+the cited external inputs and the mathematical questions that remain open.
+
+\begin{thebibliography}{99}
+\bibitem{er} G. Elekes and L. R\'onyai,
+\emph{A combinatorial problem on polynomials and rational functions},
+J. Combin. Theory Ser. A \textbf{89} (2000), 1--20.
+\href{https://doi.org/10.1006/jcta.1999.2976}{doi:10.1006/jcta.1999.2976}.
+\bibitem{rss} O. E. Raz, M. Sharir and J. Solymosi,
+\emph{Polynomials vanishing on grids: the Elekes--R\'onyai problem revisited},
+2014. \href{https://arxiv.org/abs/1401.7419v2}{arXiv:1401.7419v2}.
+\bibitem{pohoata} C. Pohoata,
+\emph{Split primes and the Elekes--R\'onyai problem}, 2026.
+\href{https://arxiv.org/html/2606.13619v2}{arXiv:2606.13619v2}.
+\bibitem{jihaoliu} J. Liu, \emph{A counterexample to the near-quadratic Elekes--R\'onyai expander conjecture over $\mathbb R$}, 2026.
+\href{https://arxiv.org/html/2606.16738v1}{arXiv:2606.16738v1}.
+\bibitem{earlier} Huang Yixuan, \href{https://github.com/hnt119/polynomial-image-compression/blob/1eab5277c7d4969a054b2bcf44a26c6e3629a973/research/history-sources/Q_Weighted_Local_Inequality_Checkpoint.md}{\emph{The weighted local inequality for $Q(x,y)=x^2+xy+y^2$}}, project archive, 2026.
+\bibitem{companion} Huang Yixuan, \href{https://github.com/hnt119/polynomial-image-compression/blob/1eab5277c7d4969a054b2bcf44a26c6e3629a973/research/history-sources/Q_Correlated_CRT_Tensorization_Checkpoint.md}{\emph{Correlated split-CRT restrictions for $Q(x,y)=x^2+xy+y^2$}}, project archive, 2026.
+
+\bibitem{lccv} J. Liu, T. A. Courtade, P. Cuff and S. Verd\'u,
+\emph{Brascamp--Lieb Inequality and Its Reverse: An Information Theoretic View},
+2016. \href{https://arxiv.org/abs/1605.02818v1}{arXiv:1605.02818v1}.
+\bibitem{lccvproduct} J. Liu, T. A. Courtade, P. Cuff and S. Verd\'u,
+\emph{Information-Theoretic Perspectives on Brascamp--Lieb Inequality and Its Reverse},
+2017. \href{https://arxiv.org/abs/1702.06260v3}{arXiv:1702.06260v3}.
+\bibitem{alon} N. Alon, \emph{Eigenvalues, geometric expanders, sorting in rounds, and Ramsey theory},
+Combinatorica \textbf{6} (1986), 207--219.
+\href{https://doi.org/10.1007/BF02579382}{doi:10.1007/BF02579382}.
+\bibitem{ag} R. Ahlswede and P. G\'acs, \emph{Spreading of sets in product spaces and hypercontraction of the Markov operator},
+Ann. Probab. \textbf{4} (1976), 925--939.
+\href{https://www.cs.bu.edu/faculty/gacs/papers/spreading.pdf}{Author's copy}.
+\bibitem{wits} H. S. Witsenhausen, \emph{On sequences of pairs of dependent random variables},
+SIAM J. Appl. Math. \textbf{28} (1975).
+\href{https://doi.org/10.1137/0128010}{doi:10.1137/0128010}.
+\bibitem{maxcorr} V. Anantharam, A. Gohari, S. Kamath and C. Nair,
+\emph{On Maximal Correlation, Hypercontractivity, and the Data Processing Inequality Studied by Erkip and Cover}, 2013.
+\href{https://arxiv.org/abs/1304.6133}{arXiv:1304.6133}.
+\bibitem{nica} B. Nica, \emph{Unimodular graphs and Eisenstein sums},
+J. Algebraic Combin. \textbf{45} (2017), 423--454.
+\href{https://arxiv.org/abs/1505.05034v2}{arXiv:1505.05034v2}.
+\bibitem{valuation} N. V. The, P. D. Tran, L. Q. Ham and L. A. Vinh,
+\emph{On three-variable expanders over finite valuation rings}, 2020.
+\href{https://arxiv.org/abs/2007.05251v2}{arXiv:2007.05251v2}.
+\bibitem{et} T. Eisner and T. Tao,
+\emph{Large values of the Gowers--Host--Kra seminorms}, 2011 version.
+\href{https://arxiv.org/abs/1012.3509v2}{arXiv:1012.3509v2}.
+\end{thebibliography}
+\end{document}

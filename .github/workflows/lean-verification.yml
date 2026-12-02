@@ -1,0 +1,62 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-verification.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PROOF_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Check out the reviewed revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.PROOF_COMMIT }}
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        working-directory: lean
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -qy install elan
+          elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Build, audit axioms and replay each project module
+        working-directory: lean
+        env:
+          VERIFY_OUTPUT: ${{ runner.temp }}/lean-verification
+        run: |
+          test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
+          scripts/reproduce.sh "$PROOF_COMMIT"
+          jq -e --arg sha "$PROOF_COMMIT" \
+            '.revision == $sha and .fresh_project_build and .checker_ran and (.modules_replayed > 0)' \
+            "$VERIFY_OUTPUT/result.json"
+
+      - name: Preserve the hosted verification record
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lean-verification-${{ env.PROOF_COMMIT }}-attempt-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/lean-verification/result.json
+            ${{ runner.temp }}/lean-verification/source-hashes.json
+            ${{ runner.temp }}/lean-verification/axioms.json
+            ${{ runner.temp }}/lean-verification/definition-axioms.json
+            ${{ runner.temp }}/lean-verification/checker-sha256.txt
+            ${{ runner.temp }}/lean-verification/lean-version.log
+            ${{ runner.temp }}/lean-verification/lake-version.log
