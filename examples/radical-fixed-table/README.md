@@ -1,6 +1,6 @@
 # Exact image sizes on the prescribed radical chain
 
-Take $Q(x,y)=x^2+xy+y^2$, $A_0=\{-1,1\}$ and, in order, $C=5/3,5/2,4,3$. With $M=\max_{a\in A}|a|$, each step forms $\{\pm\sqrt{(C+a)/(C-M)}:a\in A\}$. The [checker](check.py) gives all five image sizes in the table of UROP §4.5. The [output](table.json) records the separation margins and every group of coincident labels. This certificate concerns these fixed choices. Determining whether any of them minimizes the next image is a separate assertion.
+Take $Q(x,y)=x^2+xy+y^2$, $`A_0=\{-1,1\}`$ and, in order, $C=5/3,5/2,4,3$. With $M=\max_{a\in A}|a|$, each step forms $`\{\pm\sqrt{(C+a)/(C-M)}:a\in A\}`$. The [checker](check.py) gives all five image sizes in the table of UROP §4.5. The [output](table.json) records the separation margins and every group of coincident labels. This certificate concerns these fixed choices. Determining whether any of them minimizes the next image is a separate assertion.
 
 | Level | Input size | Signed labels | Distinct values | Nonsingleton groups |
 |---:|---:|---:|---:|---|
@@ -34,14 +34,18 @@ At level three put $u=\sqrt{4-\sqrt3}$, $v=\sqrt{4+\sqrt3}$, $r=\sqrt{4-\sqrt7}$
 - $Q(\sqrt5,-\sqrt5)=Q(r,-s)=5$, since $r^2+s^2=8$ and $rs=\sqrt{16-7}=3$.
 
 At level four let $a,b$ be parents and $e=\pm1$. Multiplying the signed label by the positive common denominator $3-\sqrt7$ gives
-$$
+
+```math
 V(a,b,e)=6+a+b+e\sqrt{(3+a)(3+b)}.
-$$
+```
+
 Four distinct labels have $V=4$:
-$$
+
+```math
 V(-\sqrt5,-1,+1)=V(-\sqrt5,\sqrt5,-1)
 =V(-1,\sqrt5,-1)=V(1,1,-1)=4.
-$$
+```
+
 Indeed $\sqrt{6-2\sqrt5}=\sqrt5-1$, $\sqrt{9-5}=2$ and $\sqrt{6+2\sqrt5}=\sqrt5+1$, by squaring positive quantities. The fourth identity gives $8-4=4$. The common normalized output is $4/(3-\sqrt7)=6+2\sqrt7$. These four labels reduce the upper bound by three.
 
 At every level the checker compares these identified label groups with the full list of nonsingleton interval components. The upper bound from the identities equals the separated-component lower bound. The exact repetitions also appear in the project sources *TFQ Direct Construction and Adaptive Radical Report* §B.2 and *ARDC Exact Continuation and Fiber Transfer Report*, “All nontrivial components at $C_3=3$.” The separation calculation here uses only the four prescribed rational parameters.

@@ -26,9 +26,9 @@ How much can a restriction on residues save when one pays for restricting **both
 
 In general let $R=\prod_{i=1}^r R_i$, where $r\ge1$ and each $R_i=\mathcal O_i/(\pi_i^{k_i})$ is a quotient of a discrete valuation ring of depth $k_i\ge1$. Its residue field has odd order $q_i\ge19$. In each coordinate take $F_i(x,y)=a_ix^2+b_ixy+c_iy^2$ with $a_i,c_i$ units, $b_i$ arbitrary and discriminant reducing to a nonzero square. Let $F$ act coordinatewise. For all nonempty $B,C\subseteq R$,
 
-$$
+```math
 \frac{|R|\,|F(B,C)|}{|B|\,|C|}\ge1.
-$$
+```
 
 Equality holds precisely when $B=C=I$ for an ideal $I=\prod_i\pi_i^{s_i}R_i$ with $0\le 2s_i\le k_i$. In one factor, the proof first shows strict expansion of sets with nested row neighborhoods over the residue field. Above any residue pair different from $(0,0)$ at least one derivative is a unit, so outputs lift through every digit. Above the origin homogeneity removes two digits. Repeated concentration there accounts for the powers $\pi_i^{s_i}$ in the common ideal. At fixed input-population and output-capacity bounds, the theorem limits the residue factor in the real counting argument. The real power-saving question for $Q$ remains open. [Written proof, §4](research/manuscripts/split-quadratic.tex#L214) · [Lean inequality](lean/SplitRigidity/RigidityLower.lean#L109) · [Lean equality classification](lean/SplitRigidity/RigidityEquality.lean#L225)
 
@@ -42,18 +42,18 @@ $$
 
 with an empty maximum equal to zero. Each law may have arbitrary dependence among its coordinates. The deficit $E$ is nonnegative and vanishes precisely when both laws are uniform on one allowed ideal. There is a single allowed ideal $I$ whose uniform law $\mu_I$ satisfies
 
-$$
+```math
 \|\alpha-\mu_I\|_1+\|\beta-\mu_I\|_1
 \le \min\!\left\{4,\;6^{r-1}\left(\prod_i16q_i^2\right)E\right\}.
-$$
+```
 
 The $\ell^1$ norm sums absolute differences. Each descent from deficit $e$ to $e'$ costs at most $8(e-e')$. The sum telescopes, giving a constant independent of depth. The product argument aligns the ideals found on different slices. When both laws factor over the coordinates, $16\max_i q_i^2$ suffices in place of the displayed coefficient. For arbitrary laws at fixed residue order, a bound independent of the number of factors remains open. [Stability proof, §5](research/manuscripts/split-quadratic.tex#L545) · [Lean theorem](lean/SplitRigidity/Stability.lean#L159)
 
 **One uniform ideal input.** If either law is uniform on a prescribed allowed ideal $I$, the other law $\alpha$ satisfies
 
-$$
+```math
 \|\alpha-\mu_I\|_1\le \min\{2,2E\}.
-$$
+```
 
 This includes mass outside $I$. Inside $I$, a neighborhood bound passes to arbitrary subsets of a product. Outside $I$, the valuations of the outputs separate the contributions. With one input uniform on $R$ and the other uniform off the origin, the distance-to-deficit ratio is $2(1-1/|R|)$. Thus two is the least coefficient valid uniformly over depths, even at each fixed admissible residue order and fixed positive number of factors. [Proof, §7](research/manuscripts/split-quadratic.tex#L608) · [Lean theorem](lean/SplitRigidity/Complete.lean#L8) · [Lean sharpness family](lean/SplitRigidity/Sharpness.lean#L239)
 
@@ -65,10 +65,10 @@ For each polynomial below, a fixed power saving on arbitrarily large real same-s
 
 | Polynomial | Result for the construction examined |
 |---|---|
-| [$(x-y)^3+x+y$](research/tracks/01-cubic-digital/STATUS.md) | For digit sets of positive-power size with denominators supported on a fixed finite set of primes, the image has quadratic order. |
-| [$(x+2y)^4+3x-y$](research/tracks/02-quartic-hybrid/STATUS.md) | Restricting residues saves locally. At the deeper tested quotients, packing the full real output interval costs more than this saves. |
-| [$x^2+xy+y^2$](research/tracks/03-eisenstein-cartesianization/STATUS.md) | An explicit cyclotomic family has quadratic-order image. For another family, the number of unit symmetries is known while the number of actual returns remains open. |
-| [$(x-y)^3-3(x+y)$](research/tracks/04-cubic-slices/STATUS.md) | On certain inputs that work for the rank-one quadratic, this cubic is injective or has nearly quadratic image, according to the split primes used. |
+| $(x-y)^3+x+y$ | For digit sets of positive-power size with denominators supported on a fixed finite set of primes, the image has quadratic order. [Details](research/tracks/01-cubic-digital/STATUS.md) |
+| $(x+2y)^4+3x-y$ | Restricting residues saves locally. At the deeper tested quotients, packing the full real output interval costs more than this saves. [Details](research/tracks/02-quartic-hybrid/STATUS.md) |
+| $x^2+xy+y^2$ | An explicit cyclotomic family has quadratic-order image. For another family, the number of unit symmetries is known while the number of actual returns remains open. [Details](research/tracks/03-eisenstein-cartesianization/STATUS.md) |
+| $(x-y)^3-3(x+y)$ | On certain inputs that work for the rank-one quadratic, this cubic is injective or has nearly quadratic image, according to the split primes used. [Details](research/tracks/04-cubic-slices/STATUS.md) |
 
 [Statements, proofs and external hypotheses](research/results.md#urop-results) · [Precise open questions](research/OPEN_LEMMAS.md#restart)
 

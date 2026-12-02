@@ -1,9 +1,12 @@
 # Reproducing the mathematical verification
 
-From a full Git checkout, install Python 3.10 or newer, Git and the Lean toolchain manager elan. Lean is 4.24.0, Mathlib is at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, and every transitive Lake dependency has a fixed revision. [Lean installation](https://lean-lang.org/install/) · [Toolchain](../lean/lean-toolchain) · [Lake manifest](../lean/lake-manifest.json)
+Install Python 3.10 or newer, Git and the Lean toolchain manager elan. Lean is 4.24.0, Mathlib is at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, and every transitive Lake dependency has a fixed revision. [Lean installation](https://lean-lang.org/install/) · [Toolchain](../lean/lean-toolchain) · [Lake manifest](../lean/lake-manifest.json)
+
+To reproduce the edition in [pull request #8](https://github.com/hnt119/polynomial-image-compression/pull/8), start from its review branch. If you already have this edition checked out, run the last two commands from its `lean` directory.
 
 ```sh
-cd lean
+git clone --branch codex/research-edition-2026-12-02 https://github.com/hnt119/polynomial-image-compression.git
+cd polynomial-image-compression/lean
 elan toolchain install "$(cat lean-toolchain)"
 scripts/reproduce.sh HEAD
 ```
