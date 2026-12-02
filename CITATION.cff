@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the relevant manuscript for mathematical results, and cite this edition and its Git revision when referring to the Lean formalization."
+title: "Polynomial-image compression: manuscripts and Lean formalizations"
+type: software
+version: "2026.12.02"
+authors:
+  - family-names: Huang
+    given-names: Yixuan
+    affiliation: National University of Singapore
+repository-code: "https://github.com/hnt119/polynomial-image-compression"
+abstract: "Manuscripts and reproducible Lean 4 proofs for polynomial images on real Cartesian squares and rigidity and stability of split binary quadratics over finite rings."
+references:
+  - type: unpublished
+    title: "Rigidity and effective stability for images of split binary quadratics"
+    authors:
+      - family-names: Huang
+        given-names: Yixuan
+    year: 2026
+  - type: report
+    title: "From Unit Distances and Sum-Product to Polynomial-Image Compression"
+    authors:
+      - family-names: Huang
+        given-names: Yixuan
+    institution:
+      name: National University of Singapore
+    year: 2026
